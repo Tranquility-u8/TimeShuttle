@@ -43,7 +43,7 @@
 | --- | --- |
 | 进入主控室 | PresentOmen 控制冷却池镜头和球体升起。Edwina 使用带待机动画的 Quinn 占位模型，位于 C0 门内。OD05 由 Kairos 向她发问开始，随后 Omen 汇报设施受损与预测能力下降。 |
 | 再次被动时停 | OD06 开场借用现有演出用时停控制器。检查左手的台词触发 Omen 俯身靠近，翻到下一句后退回冷却池。Kairos 的内心独白在字幕中标为 “Kairos (thought)”。 |
-| 领取装置 | Kairos 答应出发后，PresentRegulator 升起设备台并播放 OD07。瞄准调节器并互动领取后，目标更新为 “Go to the training room”，路线沿东侧楼梯通往训练入口。 |
+| 领取装置 | OD06 后，PresentRegulator 在设备台升降进度达到终点、写入最终位置的当帧开放拾取。玩家可以在 OD07 期间或之后瞄准调节器按 F。领取立即装备并隐藏装置，解除未装备时的主动时间能力限制。OD07 播放完毕且已领取后，CollectDevice 通知任务系统进入 TrainingRoute，目标更新为 “Go to the training room”，沿东侧楼梯前往训练入口。 |
 | 进入或离开教程 | 带 ChapterTraining 选项进入 Map_TrainingRoom。Ch1_TrainingReturn 观察原训练任务的 Completed 状态，然后播放 OD08。单独打开教程保留原有行为。 |
 | 返回、简报、部署 | 带 ChapterReturn 选项返回 Map_LabV39，将玩家放在主控室内并从 FieldBrief 开始。OD09 完成后开放控制台，玩家主动部署后显示章末标题并返回主菜单。 |
 
