@@ -12,6 +12,8 @@ $failures = [System.Collections.Generic.List[string]]::new()
 
 $required = @(
     "AGENTS.md",
+    "GEMINI.md",
+    "Docs/Agent/HANDOFF.md",
     "Docs/Knowledge/README.md",
     "Docs/Knowledge/project-overview.md",
     "Docs/Knowledge/design-snapshot.md",

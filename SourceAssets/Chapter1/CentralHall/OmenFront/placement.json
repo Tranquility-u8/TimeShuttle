@@ -2,6 +2,7 @@
   "units": "UE world centimetres",
   "combine_meshes": true,
   "material_slots": {
+    "HallCornerTrim": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellPanel",
     "TC_Alloy": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Alloy",
     "TC_Brushed": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Brushed",
     "TC_Ceramic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Ceramic",
@@ -15,21 +16,22 @@
   },
   "models": {
     "SM_CH_OmenClockFacade": {
-      "triangles": 5872,
+      "triangles": 5944,
       "min_uv_det": 0.9999746680259705,
       "bounds_cm": [
         [
-          -1798.0,
+          -1883.0,
           -51.4,
           1.0
         ],
         [
-          1798.0,
+          1883.0,
           0.0,
           858.0
         ]
       ],
       "slots": [
+        "HallCornerTrim",
         "TC_Alloy",
         "TC_Brushed",
         "TC_Ceramic",

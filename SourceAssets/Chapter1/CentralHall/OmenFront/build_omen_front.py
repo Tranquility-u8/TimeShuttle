@@ -18,6 +18,7 @@ spec = importlib.util.spec_from_file_location("chapter1_fabrication", BUILDER)
 fabrication = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fabrication)
 fabrication.ROOT = ROOT
+fabrication.PALETTE["HallCornerTrim"] = dict(color_linear=(.29,.31,.31), metallic=.12, roughness=.54)
 Asset, rect, ellipse = fabrication.Asset, fabrication.rect, fabrication.ellipse
 
 
@@ -43,9 +44,9 @@ def inset_polygon(outline, distance):
     return [tuple(Vector(pt) + (center-Vector(pt)).normalized()*distance) for pt in outline]
 
 
-def panel(model, name, outline, depths, material):
+def panel(model, name, outline, depths, material, *, reveal=1.65):
     """Facade sheet with a folded front plane. Narrow gasket between sheets."""
-    face = inset_polygon(outline, 1.65)
+    face = inset_polygon(outline, reveal)
     size = len(face)
     points = [(u,1.8,v) for u,v in face]
     points.extend((u,d,v) for (u,v),d in zip(face,depths))
@@ -98,12 +99,14 @@ def graduations(model, name, center, radii, start, stop, increment, outer):
 
 def clock_facade():
     m = Asset("SM_CH_OmenClockFacade")
-    m.box("Wall underlay", -1798,1798,0,1.6,1,858,"TC_Graphite")
+    wall_edge = -1883
+    m.box("Wall underlay", wall_edge,-wall_edge,0,1.6,1,858,"TC_Graphite")
     outer = rect(-953,953,182,743,132)
     # Wall folds meet the bezel and return to the wall in three planes.
-    lx,rx=-1798,1798
-    wing_left = [(lx,1),(-1100,1),(-820,182),(-953,314),(lx,543)]
-    wing_mid = [(lx,543),(-953,314),(-953,611),(-1550,858),(lx,858)]
+    fold = -1833
+    seam_height = 531
+    wing_left = [(fold,1),(-1100,1),(-820,182),(-953,314),(fold,seam_height)]
+    wing_mid = [(fold,seam_height),(-953,314),(-953,611),(-1550,858),(fold,858)]
     wing_top = [(-1550,858),(-953,611),(-821,743),(-1045,858)]
     wing_bottom = [(-1100,1),(-695,1),(-652,182),(-821,182)]
     for side,scale in (("west",1),("east",-1)):
@@ -114,6 +117,11 @@ def clock_facade():
             (wing_bottom,[12,9,34,39],"TC_Ceramic"),
         ]):
             panel(m,f"Folded cladding {side} {i+1}",[(u*scale,v) for u,v in profile],depths,mat)
+        # The trim spans the whole angled corner and uses the gallery's horizontal joints.
+        for index,(low,high) in enumerate(zip((1,269,600),(269,600,858)),1):
+            profile = [(wall_edge,low),(fold,low),(fold,high),(wall_edge,high)]
+            panel(m,f"Gallery corner trim {side} {index}",[(u*scale,v) for u,v in profile],
+                  [49,13,13,49],"HallCornerTrim",reveal=.65)
     panel(m,"Infill below bezel left",[(-695,1),(0,1),(0,182),(-652,182)],
           [9,8,35,34],"TC_Ceramic")
     panel(m,"Infill below bezel right",[(0,1),(695,1),(652,182),(0,182)],
@@ -269,6 +277,7 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/"OmenEntrance.blend"),compress=True)
     slots={name:"/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_"+name
            for model in exports.values() for name in model["slots"]}
+    slots["HallCornerTrim"] = "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellPanel"
     manifest={"units":"UE world centimetres","combine_meshes":True,
               "material_slots":slots,"models":exports,
               "original_visuals":{"SM_CH_ReceptionDesk":"R17_Furniture_025_reception",

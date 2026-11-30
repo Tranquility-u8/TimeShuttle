@@ -2,6 +2,10 @@
 
 This repository is an Unreal Engine 5.6 Blueprint-first FPS project. Read `Docs/Knowledge/README.md` before planning project work. Treat repository state as authoritative for implementation, and the Google Drive sources listed in `Docs/Knowledge/source-manifest.yaml` as authoritative for current design intent.
 
+## Codex 与 Gemini 交接
+
+接手、恢复或切换开发任务时，先从磁盘读取 [共享开发交接](Docs/Agent/HANDOFF.md) 中与当前任务匹配的最近记录，并核对实际工作树。完成有实质更新的阶段、暂停或应用户要求交接时，由当前助手按该页格式写回进展。
+
 ## Collaboration modes / 协作模式
 
 This section is the canonical workflow for both modes. It takes precedence over conflicting approval or stop instructions in repository skills and SOPs; higher-priority platform instructions still apply. Mode changes affect task division, not asset integrity or verification standards.
