@@ -1,0 +1,22 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "AssetBridge",
+	"Description": "Game-Ready Blender-to-Unreal 5.6 PBR asset bridge (FBX + ORM/Normal textures + Master MaterialInstance + UCX collision + idempotent placement).",
+	"Category": "Editor",
+	"CreatedBy": "TimeShuttler",
+	"CanContainContent": true,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true
+		}
+	]
+}

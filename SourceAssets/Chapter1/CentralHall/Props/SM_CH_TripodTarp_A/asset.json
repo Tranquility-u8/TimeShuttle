@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_TripodTarp_A",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_TripodTarp_A.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 12076,
+    "size_cm": [
+      370.7,
+      82.8,
+      328.0
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "TripodHardware",
+      "material_name": "MI_CH_TripodTarp_Hardware",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_TripodTarp_Hardware_BaseColor.png",
+      "normal_map": "textures/T_CH_TripodTarp_Hardware_Normal.png",
+      "orm_map": "textures/T_CH_TripodTarp_Hardware_ORM.png",
+      "normal_strength": 1.0,
+      "ao_strength": 0.9
+    },
+    {
+      "slot_name": "CanvasTarp",
+      "material_name": "MI_CH_TripodTarp_Canvas",
+      "two_sided": true,
+      "base_color_map": "textures/T_CH_TripodTarp_Canvas_BaseColor.png",
+      "normal_map": "textures/T_CH_TripodTarp_Canvas_Normal.png",
+      "orm_map": "textures/T_CH_TripodTarp_Canvas_ORM.png",
+      "normal_strength": 1.25,
+      "ao_strength": 0.9
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_WorkLight_A",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_WorkLight_A.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 5732,
+    "size_cm": [
+      82.9,
+      84.1,
+      187.1
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "WorkLightAtlas",
+      "material_name": "MI_CH_WorkLight_A",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_WorkLight_A_BaseColor.png",
+      "normal_map": "textures/T_CH_WorkLight_A_Normal.png",
+      "orm_map": "textures/T_CH_WorkLight_A_ORM.png",
+      "emissive_map": "textures/T_CH_WorkLight_A_Emissive.png",
+      "emissive_tint": [
+        1.0,
+        0.82,
+        0.5
+      ],
+      "emissive_strength": 8.0,
+      "normal_strength": 1.0,
+      "ao_strength": 0.9
+    }
+  ]
+}

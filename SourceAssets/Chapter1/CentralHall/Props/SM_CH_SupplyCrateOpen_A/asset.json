@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_SupplyCrateOpen_A",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_SupplyCrateOpen_A.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 4036,
+    "size_cm": [
+      82.4,
+      67.8,
+      73.4
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "OpenCrateAtlas",
+      "material_name": "MI_CH_SupplyCrateOpen_A",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_SupplyCrateOpen_A_BaseColor.png",
+      "normal_map": "textures/T_CH_SupplyCrateOpen_A_Normal.png",
+      "orm_map": "textures/T_CH_SupplyCrateOpen_A_ORM.png",
+      "normal_strength": 1.0,
+      "ao_strength": 0.9
+    }
+  ]
+}

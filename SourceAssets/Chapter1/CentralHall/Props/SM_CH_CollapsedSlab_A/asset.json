@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_CollapsedSlab_A",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_CollapsedSlab_A.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 604,
+    "size_cm": [
+      317.5,
+      34.9,
+      224.4
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "SlabAtlas",
+      "material_name": "MI_CH_CollapsedSlab_A",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_CollapsedSlab_A_BaseColor.png",
+      "normal_map": "textures/T_CH_CollapsedSlab_A_Normal.png",
+      "orm_map": "textures/T_CH_CollapsedSlab_A_ORM.png",
+      "normal_strength": 1.15,
+      "ao_strength": 0.92
+    }
+  ]
+}

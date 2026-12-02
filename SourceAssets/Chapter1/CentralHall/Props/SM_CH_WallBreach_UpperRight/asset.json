@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_WallBreach_UpperRight",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_WallBreach_UpperRight.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 7720,
+    "size_cm": [
+      781.7,
+      139.5,
+      860.0
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "NativeWallPanel",
+      "ue_material": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellPanel"
+    },
+    {
+      "slot_name": "BreachDetail",
+      "material_name": "MI_CH_WallBreach_UpperRight_Detail",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_WallBreach_UpperRight_Detail_BaseColor.png",
+      "normal_map": "textures/T_CH_WallBreach_UpperRight_Detail_Normal.png",
+      "orm_map": "textures/T_CH_WallBreach_UpperRight_Detail_ORM.png",
+      "normal_strength": 1.2,
+      "ao_strength": 0.95
+    }
+  ]
+}

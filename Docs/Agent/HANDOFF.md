@@ -15,6 +15,149 @@
 
 ## 最近交接
 
+### 2026-12-01 · Gemini (Antigravity) · Blender 5.3 Game-Ready 全套灾后模型 + 真实 3D 掏空破损墙体替换与 Map_LabV39 灾后版最终落地 · 已完成待验收
+
+- **目标与决定**　在用户批准 `AssetBridge` 双标杆后，全量采用 **Blender 5.3 RTX 5080 OPTIX（高精建模 + 2K PBR 烘焙 BaseColor / DirectX Normal / ORM / Emissive + 真实布料物理模拟 + UCX 碰撞）→ `Plugins/AssetBridge` → UE 5.6** 流程，完成中央大厅全部 18 件 Game-Ready 灾后资产生产（含 **真实 3D 掏空破损替换墙** 与 **原生壁面内衬精准开洞替换版**），在 `/Game/Maps/Map_LabV39` 落地审美最大化的灾后版本；同时严格保持 `/Game/Maps/Map_LabV39_rebuilded` 作为完好重建实验室备份 100% 不变，且不改动周边小房间及既有门/蓝图/触发器。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。
+  - **18 件 Blender 5.3 Game-Ready 资产与配方脚本**：`Tools/AssetBridge/recipes/` 新增 `build_work_light.py`、`build_generator.py`、`build_sandbags.py`、`build_supply_open_and_can.py`、`build_rubble_kit.py`、`build_breach_walls.py`、`build_breached_wall_linings.py`（加已有 `build_supply_crate.py` / `build_tripod_tarp.py`），源资产包全部归档在 `SourceAssets/Chapter1/CentralHall/Props/<AssetName>/`，并经 `AssetBridge` 正式入库至 `Content/Environment/Chapter1/CentralHall/Props/{Meshes,Materials,Textures}/`：
+    - 战术/应急道具（8 件）：`SM_CH_SupplyCrate_A`、`SM_CH_SupplyCrateOpen_A`（开启态医疗/装备箱）、`SM_CH_Jerrycan_A`、`SM_CH_TripodTarp_A`（真布料物理悬垂帆布）、`SM_CH_WorkLight_A`（双头 LED 便携三脚架工作灯，带自发光）、`SM_CH_Generator_A`（便携野战发电机，带自发光仪表）、`SM_CH_SandbagWall_A` & `SM_CH_SandbagSingle_A`（捏角编织麻袋沙袋墙/单袋）。
+    - 建筑破坏与真实墙体替换（10 件）：`SM_CH_WallBreach_UpperRight`（1:1 替换 `B_U02_wall_663`，真实 3D 内凹空腔+工字钢龙骨+折断钢筋，外墙槽复用原生 `MI_LabShellPanel` 零色差）、`SM_CH_WallBreach_UpperLeft`（1:1 替换 `B_EP01_wall_674`，配于左上帆布后方）、`SM_CH_HallGalleryWallLinings_Breached`（在原生 `SM_HallGalleryWallLinings.fbx` 对应两处破洞做精准锯齿网格挖孔并保留全部 7 个原生 UE 材质槽，彻底解除内衬遮挡）、`SM_CH_CeilingBreach_A`（左上顶棚破口+镀锌 HVAC 风管+斜垂断板+电缆）、`SM_CH_OmenFlankBreach_A`（Omen 钟盘右侧深浮雕爆裂弹坑）、`SM_CH_ShatteredWindow_A`（1:1 覆盖 H01 观察窗的 3D 蜘蛛网碎裂玻璃+微弱边缘反光）、`SM_CH_CollapsedSlab_A/B`、`SM_CH_SteelBeamBent_A`、`SM_CH_RubblePile_A`。
+  - **关卡装配与应急布光**：新增幂等装配脚本 `Tools/AssetBridge/assemble_hall_disaster_v2.py`（标签 `Chapter1CentralHallDisasterV2`），在 `Content/Maps/Map_LabV39.umap` 无损隐藏原生 `B_U02_wall_663`、`B_EP01_wall_674` 与 `Art_CH1_HallGalleryWallLinings` 并替换为真实破洞版；共生成 80 个灾后 Actor（73 个 StaticMeshActor + 7 盏光源，含仅保留的 2 盏核心实体三脚架工作灯、左上顶棚冷蓝泄光/风管补光与右上墙洞内腔冷蓝轮廓光）；右下未建通道以 9 块斜插断墙板 + 5 根弯折工字钢 + 5 组碎石堆 + 背面止漏暗板彻底封死且全部设 `BlockAll`；中路玩家走道保持宽敞通畅。
+  - **外层工作区验收产出**：`output/time-shuttler/hall-disaster-v2/`（含 `Comparison_Rebuilt_vs_Disaster_GameReady.png`、最终 9 视角 UE 5.6 Lumen 实机截图 `renders_v3/`、`assembly_report.json` 与 `dual_map_verify.json`）。
+- **验证**　UE 5.6 命令行双图重加载与 `MapCheck` 实测全部通过：`Map_LabV39`（3154 Actors，含 80 个 V2 灾后 Actor、0 个旧 V1 Actor、0 个无效网格引用）与 `Map_LabV39_rebuilded`（3074 Actors，0 灾后 Actor）均为 `MapCheck: 0 Error(s), 0 Warning(s)`；经三轮 UE 5.6 Lumen 实拍迭代（`renders_v1` 排查 FBX `-Y→+Y` 朝向反转 → `renders_v2` 发现原生内衬 `Art_CH1_HallGalleryWallLinings` 遮挡墙洞 → `renders_v3` 精准挖孔替换并全部 9 视角目检通过）。尚未在交互式编辑器中跑 PIE 第一人称走查。
+- **下一步**　请用户在 UE 编辑器中打开 `Map_LabV39` 实机漫游/PIE 验收灾后中央大厅（并确认 `Map_LabV39_rebuilded` 完好备份）；若需局部微调破损范围、箱体摆放或灯光氛围，可直接修改 `Tools/AssetBridge/assemble_hall_disaster_v2.py` 一键重跑，满意后即可按需提交本阶段成果。
+
+### 2026-12-01 · Gemini (Antigravity) · 新建 Game-Ready 资产桥接插件 AssetBridge + 双标杆道具（应急物资箱 & 布料模拟三脚架帆布）全链路验证 · 已完成待验收
+
+- **目标与决定**　经代码审计确认：既有 `SceneBridge 0.1` 仅面向整图白盒同步（哈希路径、不支持贴图与母材质实例、每槽编译独立纯色 `UMaterial`），因此保留 `SceneBridge` 不动（不破坏原有 R17 白盒流程），**全新开发面向 Game-Ready PBR 资产的 `Plugins/AssetBridge` 插件 + Blender 5.3 RTX 5080 OPTIX 烘焙生产工具库**；按用户确认清理了旧临时 `Incident/` 资产，并用 **应急物资箱 (`SM_CH_SupplyCrate_A`)** 与 **真实布料物理模拟三脚架帆布 (`SM_CH_TripodTarp_A`)** 完成 Blender → 2K PBR 烘焙 → 4 视图预审 → UE 5.6 导入 → Lumen 实机预览全链路标杆测试。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。`Map_LabV39.umap` 与 `Map_LabV39_rebuilded.umap` 均保持未改动（实机预览采用非破坏性 transient 临时生成）。
+  - 清理旧临时目录：`Content/Environment/Chapter1/CentralHall/Incident/` 与 `SourceAssets/Chapter1/CentralHall/Incident/`。
+  - 新增 UE 5.6 Editor-only Python 插件：`Plugins/AssetBridge/`（已在 `TimeShuttle.uproject` 启用），内置统一 PBR 母材质生成器（`/Game/Environment/Shared/Materials/M_TS_PropMaster` 与双面版 `M_TS_PropMaster_TwoSided`，支持 BaseColor sRGB + DirectX Normal + ORM 线性压缩 + Emissive + 复用既有 `ue_material`）、FBX 切线空间/Lightmap UV2/UCX 碰撞导入器及幂等摆放接口。
+  - 新增 Blender 5.3 生产工具库与单命令同步入口：`Tools/AssetBridge/blender_kit.py`、`Tools/AssetBridge/ue_sync_bundles.py`，以及双标杆配方脚本 `Tools/AssetBridge/recipes/build_supply_crate.py` & `build_tripod_tarp.py`。
+  - 新增两个标杆 Game-Ready 资产包（含 `.blend` / `.fbx` / 2K `BaseColor + Normal + ORM` / `asset.json`），存源目录 `SourceAssets/Chapter1/CentralHall/Props/`，并已通过 `AssetBridge` 正式入库 UE：`/Game/Environment/Chapter1/CentralHall/Props/Meshes/SM_CH_SupplyCrate_A` & `SM_CH_TripodTarp_A`（含 3 个 `MI_*` 与 9 张 2K PBR 贴图）。
+  - 外层工作区预览图：`output/time-shuttler/asset-bridge-benchmark/`（含两张 Blender 4 视图预审图与 3 张 `Map_LabV39` UE 5.6 Lumen 实机预览图）。
+- **验证**　Blender 5.3 RTX 5080 OPTIX 烘焙与 4 视图渲染全通（约 12–22 秒/件，MikkTSpace 切线导出 0 警告）；UE 5.6 `AssetBridge` 单命令同步两件资产耗时 1.69 秒、`0 Error(s), 0 Warning(s)`，原生 `UCX_` 碰撞导入成功，边界尺寸 1:1 精确落地（`Z_min = 0.0`，无轴向翻转）；3 张 UE 5.6 Lumen 实机预览图目检确认倒角高光、AO 沟槽、布料 U 形悬垂褶皱与金属/橡胶/织物 PBR 层次达标。
+- **下一步**　请用户验收这两个标杆资产在 Blender 4 视图与 UE 5.6 Lumen 中的画质表现；确认达标后，即可基于同一条 `AssetBridge` 管线批量生产其余灾后核心资产（坍塌断墙废墟、沙袋堆、便携工作灯、发电机、碎裂玻璃与破口模块）并正式搭建 `Map_LabV39` 灾后版。
+
+### 2026-12-01 · Gemini (Antigravity) · 回退 Map_LabV39 至灾后施工前的完好明亮版本 · 已完成
+
+- **目标与决定**　响应用户反馈“效果不太好，回退一下 `Map_LabV39`，到制作灾后版本前的版本”，通过 UE 原生资源复制将 `/Game/Maps/Map_LabV39` 干净还原为灾后施工前的完好明亮实验室状态，同时保留 `/Game/Maps/Map_LabV39_rebuilded` 备份。未删除 `Content/Environment/Chapter1/CentralHall/Incident/` 下生成的临时灾后资产（当前无关卡引用，待用户确认是否清理或改用更高精度资产方案）。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。使用 UE 5.6 `EditorAssetLibrary.delete_asset` + `duplicate_asset('/Game/Maps/Map_LabV39_rebuilded', '/Game/Maps/Map_LabV39')` + `save_asset` 还原 `Content/Maps/Map_LabV39.umap`。
+- **验证**　UE 5.6 命令行重新加载 `/Game/Maps/Map_LabV39` 验证通过：`total_actors = 3074`（与灾前完好版完全一致），`disaster_actors = 0`，`MapCheck: 0 Error(s), 0 Warning(s)`；`/Game/Maps/Map_LabV39_rebuilded` 保持完整。
+- **下一步**　请用户说明刚才灾后版最不满意的方面（例如程序化几何精度/材质细节、破损形态、废墟堆叠或灯光氛围），再决定是否清理 `Incident/` 临时资产以及改用更高精度资产（如项目现有/外部写实模型、Decal、精细建模或手动美术搭建）重新推进灾后版本。
+
+### 2026-12-01 · Gemini (Antigravity) · 完好实验室备份 Map_LabV39_rebuilded + 中央大厅灾后破坏版落地（V3 精修） · 已完成待验收
+
+- **目标与决定**　按用户最新要求：① 将上一轮验收通过的明亮整洁完好实验室复制备份为带 `_rebuilded` 后缀的 `/Game/Maps/Map_LabV39_rebuilded`（供后续灾后重建完的实验室复用），同时移除早先临时草稿 `Backups/Map_LabV39_IntactRebuilt`；② 直接在 `/Game/Maps/Map_LabV39` 中按定稿概念图 `24-Hall-PostAttack-Wide-BlockedPassage.png` 制作中央大厅灾后破坏版（仅限中央大厅，不改周边小房间及既有门/蓝图/触发器），包含右侧未建通道大块墙体废墟封堵、左壁三脚架帆布遮挡破损、Omen 钟盘右侧/右上走廊墙/左上天花板裸露破口与垂落断板、右下碎裂观察窗蜘蛛网裂纹、连续墙脚/楼梯沙袋加固、双组地面应急物资+发电机（中路走道通畅）及灾后应急布光（仅保留 2 盏核心便携三脚架工作灯）。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。
+  - 新增完好重建实验室备份图：`Content/Maps/Map_LabV39_rebuilded.umap`（保持 0 灾后 Actor，100% 保留明亮整洁基线）。
+  - 新增 13 套简洁几何风格灾后模块化源资产与生成器：`SourceAssets/Chapter1/CentralHall/Incident/build_incident_kit.py` 及 13 组 `.obj/.mtl`，导入 UE 为 `Content/Environment/Chapter1/CentralHall/Incident/Meshes/SM_CH_Incident_*`（`SandbagWall`, `SandbagSingle`, `TripodTarp`, `WorkLight`, `SupplyCrate`, `SupplyCrateOpen`, `Jerrycan`, `Generator`, `WallSlabBroken`, `SteelBeamBent`, `RubbleCluster`, `WallBreachOverlay`, `ShatterOverlay`），配套 11 个继承自 `M_LabSurface` 的 PBR 材质实例 `Content/Environment/Chapter1/CentralHall/Incident/Materials/MI_CH_Incident_*`。
+  - 修改 `Content/Maps/Map_LabV39.umap`：在 `Chapter1/CentralHall/Disaster/*`（`Barricade` / `Breaches` / `Tarps` / `Sandbags` / `Supplies` / `Lighting`，全部带标签 `Chapter1CentralHallDisaster` 便于幂等复现）新增 79 个 Actor（74 个静态网格 + 5 盏光源）；右下未建通道（`X ∈ [-2020, -1420], Y ∈ [-1140, -210], Z ∈ [0, 495]`）以 8 块斜插断墙板 + 5 根弯折钢梁 + 背面止漏暗板 + 5 组碎石堆全部设 `BlockAll` 彻底封死；熄灭 3 盏受损顶梁灯与 2 盏廊底灯、倾斜损坏 `Art_CH_OmenBeamFixture_OmenWest`、将剩余顶灯压暗至冷色应急态并强化 `S4_Signal` 红警灯与左侧完好观察室 `H02` 冷白光对比；新增左上天花板破口冷色泄光与 2 盏实体三脚架暖色工作灯（`LeftRepair` / `RightGenerator`）。
+  - 外层工作区产出：`output/time-shuttler/hall-disaster-build/`（含 `Comparison_Rebuilt_vs_Disaster.png`、V3 七视角实机 Lumen 截图 `renders_v3/` 及 `final_verify.json`）。
+- **验证**　UE 5.6 命令行双图重加载验证：`Map_LabV39`（3153 Actors，含 79 灾后 Actor）与 `Map_LabV39_rebuilded`（3074 Actors，0 灾后 Actor）的 `MapCheck` 均为 `0 Error(s), 0 Warning(s)`；经 V1→V2（修正 OBJ 导入旋转轴与新建碎裂蜘蛛网）→V3（升级 90° 断板/18 点撕裂破口/无缝沙袋/北缘废墟补齐/顶面补光）三轮迭代，抓取 7 视角 UE 5.6 实机 Lumen 截图并全部目检通过。尚未在交互编辑器中跑 PIE 角色走查碰撞与视野。
+- **下一步**　请用户在 UE 编辑器中打开 `Map_LabV39` 实机漫游验收灾后中央大厅（并确认 `Map_LabV39_rebuilded` 备份）；如对局部道具位置、破损范围或应急亮度有微调需求，可直接修改脚本迭代或按确认结果提交本阶段资产。
+
+### 2026-12-01 · Gemini (Antigravity) · 完好修复版实验室明亮整洁布光定调 · 已完成待验收
+
+- **目标与决定**　响应用户反馈“作为修复完的实验室，整体再亮一些、营造室内明亮整洁的感觉”，在不引入任何虚空补光板的前提下，统一提升大厅全部实体灯具亮度与 Lumen 间接光反弹（顶梁 8 盏 + 北梁 4 盏 + 廊底 8 盏 + 侧廊/观察浅室/引导灯共 41 盏），并同步覆盖刷新完好实验室备用图 `Map_LabV39_IntactRebuilt`。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。保存 `Content/Maps/Map_LabV39.umap` 与 `Content/Maps/Backups/Map_LabV39_IntactRebuilt.umap`（全部灯光仍严格 100% 物理灯具对应 + 标准 `Channel 0`）。
+- **验证**　UE 5.6 命令行执行 0 错误；抓取 6 组 Lumen 实景图（存外层 `output/time-shuttler/hall-baseline-cleanup/after_clean_bright/`）目检确认：全景、一层玩家视角、下廊观察窗及南向城景视角均呈现明亮、通透、整洁的高科技实验室基调，无过曝死白与暗洞死黑。
+- **下一步**　请用户在 UE 编辑器中最终确认这版明亮整洁的完好实验室基线；确认后即可把 `Map_LabV39_IntactRebuilt` 封存为“灾后重建完的完好实验室”，并基于 `Map_LabV39` 正式启动中央大厅灾后破坏版施工。
+
+### 2026-12-01 · Gemini (Antigravity) · 两侧下层走廊补装 8 组廊底实体条形灯与独立布光 · 已完成待验收
+
+- **目标与决定**　响应用户反馈“两侧下层走廊可以单独打下光”，在左右二层走廊底面（`Z = 495.0, X = ±1640`）各补装 4 组贴顶式实体条形灯具与配套向下投影 `RectLight`，打亮原被二层楼板遮挡的暗区通道、观察窗周边与楼梯后侧角，同时同步刷新完好实验室备用图。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。
+  - 新增源网格 `SourceAssets/Chapter1/CentralHall/Environment/build_under_gallery_fixture.py` / `SM_CH_UnderGalleryFixture.obj` 并导入 UE 为 `/Game/Environment/Chapter1/CentralHall/Environment/Meshes/SM_CH_UnderGalleryFixture`（4 材质槽复用现有 `MI_LabShellGraphite` / `Steel` / `MI_HallSeam` / `MI_HallCeilingDiffuser`）。
+  - 在 `Map_LabV39` 的 `X = ±1640, Y ∈ {-2750, -1650, -550, +480}` 共安装 8 组 `Art_CH_UnderGalleryFixture_West/East_01..04`（`Z = 495.0` 贴顶、无碰撞）及 8 盏 `CH_Light_LowerWalk_West/East_01..04`（`Z = 489.0` 向下投影、标准 `Channel 0`、中性暖白 `16,000–19,500 lm`）。
+  - 保存 `Content/Maps/Map_LabV39.umap` 并同步覆盖刷新 `Content/Maps/Backups/Map_LabV39_IntactRebuilt.umap`。
+- **验证**　UE 5.6 命令行导入与保存 0 错误；抓取 6 组 Lumen 实景图（存外层 `output/time-shuttler/hall-baseline-cleanup/after_lowerwalk/`）目检确认 8 组贴顶灯槽整齐可读、左右下层走廊与观察窗壁面光影层次自然、与主厅冷白顶光形成冷暖呼应。
+- **下一步**　请用户在 UE 编辑器中验收；确认后即可基于 `Map_LabV39` 正式开工中央大厅灾后破坏版施工（`Map_LabV39_IntactRebuilt` 保留作完好重建实验室备用）。
+
+### 2026-12-01 · Gemini (Antigravity) · 北梁补装 4 组实体洗墙灯具 + 中央大厅整体提亮 · 已完成待验收
+
+- **目标与决定**　响应用户验收反馈：为北侧横梁 `Art_CH_OmenBeam` 下方 4 盏 `RectLight` 补齐物理实体灯具，并将中央大厅整体提亮约 40%，同时同步刷新完好实验室备用图。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。
+  - 新增源网格 `SourceAssets/Chapter1/CentralHall/Environment/build_omen_beam_fixture.py` / `SM_CH_OmenBeamFixture.obj` 并导入 UE 为 `/Game/Environment/Chapter1/CentralHall/Environment/Meshes/SM_CH_OmenBeamFixture`（复用了 `MI_LabShellGraphite` / `Steel` / `MI_HallSeam` / `MI_HallCeilingDiffuser` 4 个材质槽）。
+  - 在 `Map_LabV39` 中紧贴 `Art_CH_OmenBeam` 底面（`Z = 1336.2`）安装 4 个独立灯具实例 `Art_CH_OmenBeamFixture_OmenWest/East` & `StairWest/East`（后续灾后施工可单独熄灭/倾斜损坏），并将 4 盏 `RectLight` 精确对齐至灯片面中心；整体提升顶梁、北梁、下廊、观察浅室及引导灯共 32 盏灯亮度。
+  - 保存 `Content/Maps/Map_LabV39.umap` 并同步覆盖刷新完好备用图 `Content/Maps/Backups/Map_LabV39_IntactRebuilt.umap`。
+- **验证**　UE 5.6 命令行导入与保存 0 错误；抓取 6 组 Lumen 实景图（含对齐用户质疑角度的北梁近景 `06-OmenBeamCloseup.png`，存外层 `output/time-shuttler/hall-baseline-cleanup/after_bright/`）目检确认 4 组灯具紧贴梁底、三段式发光灯片清晰可读、整体大厅亮度与层级舒适均衡。
+- **下一步**　请用户在 UE 编辑器中打开 `Map_LabV39` 验收；验收通过后即可在 `Map_LabV39` 上正式开工中央大厅灾后破坏版本（`Map_LabV39_IntactRebuilt` 保留作灾后重建完的完好实验室备用）。
+
+### 2026-12-01 · Gemini (Antigravity) · 中央大厅基础材质补齐、通道归位与物理重打光 + 完好备用图复制 · 已完成待验收
+
+- **目标与决定**　在不动周边小房间的前提下，清理 `Map_LabV39` 中央大厅混乱的多套重叠灯光、消除 `Lighting Channels` 割裂、补齐大厅视野内裸露的 R17 素白盒墙/梁/窗框/电梯井材质并建立物理灯具一一对应的新布光，同时按用户要求复制一份完好重建实验室备用图，为后续中央大厅灾后破坏版本施工做好准备。
+- **实际改动**　分支 `dev/Chapter1`，基准 `a559ecdb`，未提交。仅改动关卡 `Content/Maps/Map_LabV39.umap` 并通过 UE 原生 `EditorAssetLibrary.duplicate_asset` 新增完好实验室备用图 `Content/Maps/Backups/Map_LabV39_IntactRebuilt.umap`（零共享 `.uasset` 材质/网格/蓝图改动）：
+  - **灯光清理与重打**：移除 26 盏悬空无实体 Channel 1 补光板、错位旧厅灯（`LabV39_Light_Hall_*`）及孤立 `PointLight7`；收紧 8 盏 `BP_LabAlarm*` 异常 51 m 半径至 7.5 m；对 12 盏紧邻大厅的旧灯（`H01/H02/EP01/TR01/U02/LowerGallery`）开启阴影并压暗止漏；在 `Chapter1/CentralHall/Lighting` 搭建 12 盏贴合真实顶梁灯槽与北梁的新主光（`CH_Light_Beam1/2_01..04`、`CH_Light_OmenBeam_West/East`、`CH_Light_StairBeam_West/East`，全部开启阴影 + `Channel 0`），并将原有 17 盏建筑引导小灯统一迁至 `Channel 0`。
+  - **通道归位**：中央大厅 450 个可见静态网格全部统一至标准 `Channel 0`（`[True, False, False]`），主地面 `Art_CH1_HallAtriumFloor` 不再拒收普通光源。
+  - **白盒材质补齐**：对大厅临厅墙体/门窗过梁、二层楼板底面、顶梁 `HallRoofBeam::15/34`、44 处厅内门窗框、4 块临厅观察窗玻璃、底层观察浅室 `H01/H02` 及南侧 30 个电梯井构件做关卡实例级材质覆盖，统一复用 `MI_LabShellPanel` / `Shadow` / `Graphite` / `MI_HallSoffit` / `Paving` / `MI_HallCurtainGlass` / `MI_CH_GallerySmokeGlass`。
+  - 备份与前后实拍对比位于外层工作区 `output/time-shuttler/hall-baseline-cleanup/`（含 `backup/Map_LabV39_PreCleanup.umap`、`Comparison_Before_vs_After.png` 及 `before/` / `after/` 实景图）。
+- **验证**　重新加载 `Map_LabV39` 实测 `MapCheck` 为 `0 Error(s), 0 Warning(s)`；量化复核确认厅内 `Channel 1 only` 幽灵灯归零（0）、厅内可见网格 450/450 全部回归 `Channel 0`、关键门/楼梯/表盘/中控台/地板 Actor 全部保留，`/Game/Maps/Backups/Map_LabV39_IntactRebuilt` 存在且已保存；通过 UE 5.6 Lumen 实机抓取 4 组同机位 Before vs After 对比图（外加全幅对照视角 `05-WideUserMatch.png`）目检通过。尚未在交互编辑器中跑 PIE 角色走查。
+- **下一步**　请用户在 UE 编辑器中重新打开 `Map_LabV39` 验收本次干净底座效果；验收通过后，即可直接基于 `Map_LabV39` 展开中央大厅灾后破坏版施工（保留 `Map_LabV39_IntactRebuilt` 作为灾后重建完的完好实验室备用）。
+
+### 2026-12-01 · Gemini (Antigravity) · 大厅右下未建通道废墟封堵版 · 已出概念图
+
+- **目标与决定**　响应用户反馈“右下角后面的房间未制作，用大块墙壁废墟堵住”，在 `18-Hall-PostAttack-Wide-CleanLights.png` 基础上将二层右侧破损下方的一层通道从地面至走廊底面完全封堵，形成自然且可直接在 UE 中模块化搭建的坍塌路障。
+- **实际改动**　游戏仓库代码与 UE 资产未修改（分支 `dev/Chapter1`，基准 `a559ecdb`）。外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `24-Hall-PostAttack-Wide-BlockedPassage.png`。
+- **验证**　目检确认：右下通道已由斜插大块哑光灰墙板、钢梁、垂落线缆及地面碎石彻底封死，无后方未建房间透光；画面其余所有元素（中央控制台、仅保留的 2 盏核心工作灯、左侧遮挡布、沙袋、应急物资箱及碎裂右窗）均保持一致无漂移。
+- **下一步**　若用户确认定稿，即可直接按此图拆出 UE5 模块化废墟封堵与布景/灯光实施清单并在 `Map_LabV39` 中落地验收。
+
+### 2026-12-01 · Gemini (Antigravity) · 大厅遭袭全景图灯光精简 · 已出概念图
+
+- **目标与决定**　响应用户圈注反馈“灯太多，删除一部分并保留对场景最重要的”，将原 6 盏散落三脚架工作灯精简至仅保留 2 盏核心功能灯，并清除中区地板杂乱线团与窗脚/门脚杂散光点，恢复中央控制台与干净走道层次。
+- **实际改动**　游戏仓库代码与 UE 资产未修改（分支 `dev/Chapter1`，基准 `a559ecdb`）。外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `18-Hall-PostAttack-Wide-CleanLights.png`（基于 `16-Hall-PostAttack-Wide.png` 迭代）。
+- **验证**　目检确认：移除左侧二层门前灯、左后二层红光三脚架灯、左前前景灯、右后二层走廊灯及地板杂散星芒/中区线团；仅保留①左下楼梯旁抢修工作灯（照亮遮挡布与沙袋）与②右前发电机旁工作灯（照亮应急物资组与破损右窗），建筑固有顶灯带、左后门上方红灯与中央控制台均保持完整无接缝。
+- **下一步**　等待用户确认精简版布光与整体构图；如需进一步仅保留 1 盏工作灯或开始在 UE 中落盘摆景与布光，可直接按此版执行。
+
+### 2026-12-01 · Codex · 大厅突袭后清点伤员 · 已出概念图
+
+- **目标与决定**　按用户确认的设定表现武装敌人离开数小时后、清点伤员的阶段。移除独立工作桌、货架和大量物资，利用原前台登记；墙边留空担架、少量急救物资及原有防尘布、沙袋和碎块。
+- **实际改动**　外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `22-Hall-Casualty-Count-Wide.png` 和 `23-Hall-Casualty-Count-Lower.png`。UE 场景未改动。
+- **验证**　两张概念图均去除了独立工作台及大批物资。平视图的吊顶仍带有少量原底图火花；两个机位的个别小道具和碎片位置略有出入。
+- **下一步**　按临时登记点的密度继续审核，若落地则核对当前 UE 布局和走廊。
+
+### 2026-12-01 · Gemini (Antigravity) · 大厅遭袭后灾后氛围概念图（原机位全景 + 玩家视角） · 已出概念图
+
+- **目标与决定**　响应用户基于最新 UE 编辑器视口截图提出的需求，补强“被敌人攻击后的灾后感”，在严格保留中央大厅现有结构（含底层左右圆角观察窗、双侧楼梯、表盘主墙、中控台及二层走廊门洞）与《Time Shuttler》简洁几何可读性前提下，同时呈现三脚架挂布遮挡破损、裸露墙体/吊顶破损、加固建筑沙袋与地面应急物资。
+- **实际改动**　游戏仓库代码与 UE 资产未修改（分支 `dev/Chapter1`，基准 `a559ecdb`）。外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `16-Hall-PostAttack-Wide.png`（严格对齐用户 UE 截屏原机位全景）与 `17-Hall-PostAttack-PlayerPOV.png`（一层玩家平视视角）。
+- **验证**　两张概念图经逐项人工目检：UE 编辑器图标与线框已清除，底层双侧观察窗完整保留（右侧破损龟裂），左侧三脚架布帘遮挡、右侧及表盘旁裸露墙体/吊顶破损、墙脚与楼梯旁加固沙袋及地面应急物资箱/发电机/线缆均可清晰辨认，且中区通道保持可读通行。两机位中个别道具的细部摆放略有概念图差异，进 UE 摆景时需以全景布局为准统一尺寸与落点。
+- **下一步**　等待用户确认两张灾后概念图的破损强度与分区布局；确认后即可按“左侧遮挡抢修区 / 右侧外露战损区 / 墙脚加固沙袋 / 地面应急物资组”的方案拆出资产清单并在 UE 关卡中按一层玩家视角实摆验收。
+
+### 2026-12-01 · Codex · 大厅地面碎石 · 已出概念图
+
+- **目标与决定**　在密集应急物资版上加入散落的碎石与饰板残片，主要分布在一层右侧楼梯下、货架和物资堆边缘，少量延伸到前景。
+- **实际改动**　外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `20-Hall-Floor-Rubble-Wide.png` 和 `21-Hall-Floor-Rubble-Lower.png`，基于同目录 18、19 图。UE 关卡未改动。
+- **验证**　两图目检，原有物资堆和应急灯清晰，通往正门与楼梯的路径可辨。个别碎片落点随视角生成有所差异。
+- **下一步**　若实施，按实际一层宽度摆放碎片，复核玩家路线。
+
+### 2026-12-01 · Codex · 大厅抢修布光与密集应急物资 · 已出概念图
+
+- **目标与决定**　参考用户提供的《全境封锁 2》场景图中的临时工作灯和物资层次。按最新反馈提高一层右侧物资密度，主通道、门口与楼梯在画面中留空。
+- **实际改动**　外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `16-Hall-Repair-Lighting-Wide.png`、`17-Hall-Repair-Lighting-Lower.png` 和当前密集版 `18-Hall-Dense-Supplies-Wide.png`、`19-Hall-Dense-Supplies-Lower.png`。UE 关卡未改动。
+- **验证**　目检密集版两机位。叠箱、低货架、现场工作灯、防尘布和墙脚沙袋可辨。货架与工作台的相对位置在两张图中略有不同。
+- **下一步**　若进入 UE 实施，以全景选定落点，再用一层平视机位检查空间和动线。
+
+### 2026-12-01 · Codex · 大厅抢修点细节 · 已出概念图
+
+- **目标与决定**　延续克制的大厅陈设，将新增细节放在桌面工具、临时遮挡和拆开的检修面板。
+- **实际改动**　外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `14-Hall-Repair-Details-Wide.png` 和 `15-Hall-Repair-Details-Lower.png`，基于同目录 12、13 图。UE 场景未修改。
+- **验证**　目检两张图，维修工具、敞开的物资箱、拆下的板件和防尘布夹具可辨。不同机位的道具尺寸和位置略有差异。
+- **下一步**　若实施，在 UE 中统一道具尺寸和落点，并以一层玩家视角检查可读性。
+
+### 2026-12-01 · Codex · 大厅小型抢修点概念 · 已出图
+
+- **目标与决定**　借鉴用户附图的临时工作台和暖色实用灯，减少道具密度，将抢修点缩到一层右侧楼梯下。
+- **实际改动**　外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `12-Hall-Compact-Repair-Wide.png` 和 `13-Hall-Compact-Repair-Lower.png`。基于同目录 10、11 图，UE 场景未改动。
+- **验证**　全景和一层视角均显示右侧小型工作台、收拢的应急物资、左侧遮挡布及外露破损。沙袋相对工作台的落点在两张图中不同。
+- **下一步**　进入 UE 时以全景中的道具分组和通道留白为参考，按现场尺寸确认沙袋与受损墙面的关系。
+
+### 2026-12-01 · Codex · 大厅临时抢修与应急物资 · 已出概念图
+
+- **目标与决定**　表现事故后已有人进场抢修。左侧一层以三脚架和防尘布局部遮挡受损墙面，吊顶、表盘右侧和右侧楼梯下的破损外露。右侧放贴墙配重沙袋、临时支撑和应急箱。
+- **实际改动**　外层工作区 `output/time-shuttler/hall-incident-concepts/` 新增 `10-Hall-Emergency-Repair-Wide.png` 和 `11-Hall-Emergency-Repair-Lower.png`，分别基于同目录的 08、09 图。UE 场景未改动。
+- **验证**　两图目检均可辨认遮挡布、裸露破损、沙袋和物资箱，主要通道在画面中保持清晰。两张概念中的沙袋和物资箱落点有小幅差异。
+- **下一步**　若进入 UE 实施，用全景确定道具组位置，再以实际机位核对走廊宽度和光照。
+
 ### 2026-11-30 · Codex · 表盘墙整面哑光灰转角 · 已完成
 
 - **目标与决定**　将两边整道 50 cm 宽的斜角统一做成哑光灰边框，边框横缝仍与走廊侧墙对齐。

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_Jerrycan_A",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_Jerrycan_A.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 1900,
+    "size_cm": [
+      35.8,
+      19.2,
+      47.8
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "JerrycanAtlas",
+      "material_name": "MI_CH_Jerrycan_A",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_Jerrycan_A_BaseColor.png",
+      "normal_map": "textures/T_CH_Jerrycan_A_Normal.png",
+      "orm_map": "textures/T_CH_Jerrycan_A_ORM.png",
+      "normal_strength": 1.0,
+      "ao_strength": 0.9
+    }
+  ]
+}

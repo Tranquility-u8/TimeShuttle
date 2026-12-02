@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_RubblePile_A",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_RubblePile_A.fbx",
+  "collision": "custom",
+  "stats": {
+    "triangles": 2248,
+    "size_cm": [
+      200.8,
+      160.9,
+      50.3
+    ],
+    "ucx_hulls": 1
+  },
+  "materials": [
+    {
+      "slot_name": "RubbleAtlas",
+      "material_name": "MI_CH_RubblePile_A",
+      "two_sided": false,
+      "base_color_map": "textures/T_CH_RubblePile_A_BaseColor.png",
+      "normal_map": "textures/T_CH_RubblePile_A_Normal.png",
+      "orm_map": "textures/T_CH_RubblePile_A_ORM.png",
+      "normal_strength": 1.25,
+      "ao_strength": 0.95
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "asset_name": "SM_CH_HallGalleryWallLinings_Breached",
+  "dest_root": "/Game/Environment/Chapter1/CentralHall/Props",
+  "fbx": "SM_CH_HallGalleryWallLinings_Breached.fbx",
+  "collision": "none",
+  "stats": {
+    "triangles": 15906,
+    "size_cm": [
+      3777.4,
+      4243.0,
+      1400.0
+    ],
+    "ucx_hulls": 0
+  },
+  "materials": [
+    {
+      "slot_name": "Joint",
+      "ue_material": "/Game/Environment/Chapter1/CentralHall/Environment/Materials/MI_HallSeam"
+    },
+    {
+      "slot_name": "Graphite",
+      "ue_material": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellGraphite"
+    },
+    {
+      "slot_name": "Alloy",
+      "ue_material": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellSteel"
+    },
+    {
+      "slot_name": "Panel",
+      "ue_material": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellPanel"
+    },
+    {
+      "slot_name": "WallCool",
+      "ue_material": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellShadow"
+    },
+    {
+      "slot_name": "Seal",
+      "ue_material": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellSeal"
+    },
+    {
+      "slot_name": "Status",
+      "ue_material": "/Game/Environment/Chapter1/CentralHall/Environment/Materials/MI_HallStatusLens"
+    }
+  ]
+}
