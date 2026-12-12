@@ -1,0 +1,56 @@
+{
+  "SW_LiftOpen": {
+    "seconds": 2.4,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 115200,
+    "peak_dbfs": -7.25,
+    "rms_dbfs": -21.94,
+    "upper_99pct_hz": 1283
+  },
+  "SW_LiftClose": {
+    "seconds": 2.8,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 134400,
+    "peak_dbfs": -9.66,
+    "rms_dbfs": -22.22,
+    "upper_99pct_hz": 1200
+  },
+  "SW_LiftRide": {
+    "seconds": 3.45,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 165600,
+    "peak_dbfs": -8.81,
+    "rms_dbfs": -20.6,
+    "upper_99pct_hz": 470
+  },
+  "SW_LiftUp": {
+    "seconds": 1.48,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 71040,
+    "peak_dbfs": -7.69,
+    "rms_dbfs": -22.41,
+    "upper_99pct_hz": 1322
+  },
+  "SW_LiftDown": {
+    "seconds": 1.91,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 91680,
+    "peak_dbfs": -7.67,
+    "rms_dbfs": -21.38,
+    "upper_99pct_hz": 1321
+  },
+  "SW_LiftPress": {
+    "seconds": 0.26,
+    "rate": 48000,
+    "channels": 1,
+    "frames": 12480,
+    "peak_dbfs": -10.66,
+    "rms_dbfs": -24.76,
+    "upper_99pct_hz": 1327
+  }
+}

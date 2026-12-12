@@ -1,5 +1,9 @@
 # Implementation status
 
+- LIFT-001 (2026-12-12, 20261212-lift-wide). The wider cabins, two continuous five-bay walls, eight planter/bin pairs and inside front controls are saved. Four player-size characters fit in a PIE fixture. Travel still transfers the local player only. [Measurements and test limits](../Implementation/lab-lifts.md).
+
+- LIFT-001 (2026-12-12, 20261212-lifts). [Lab lifts](../Implementation/lab-lifts.md) are live on Map_LabV39. All 20 doors opened in a 110-second PIE run. Paired indicators, physical and simulated stops, moving blockers, both passenger directions and obstruction reopening were checked. Single-player only. Packaging and story progression remain untested.
+
 - NPC-001 (2026-12-12, 20261212-npc-routes). [NPC routes](../Implementation/npc-routes.md) includes three placeable Blueprint characters, a separate behavior tree, per-actor spline routes and a MissionFlow escort task. Tested in a fresh UE 5.6.1 editor without the authoring helpers on Map_NPC_Routes and a temporary GM_FP fixture. Both completed two legs, waited on player exit and resumed the same point. See [31 checks](../Implementation/npc-routes/verification.json). No story map rollout, networking or packaged build claim.
 
 - Shared key prompts and reload debug (2026-11-07): ordinary / guided QTE, reload and native interaction prompts use the existing cyan-corner renderer and source queue. Legacy QTE panel and world-space F glyph are collapsed. `GM_FP.DebugInfiniteReload` is false; Map_Test selects the true override in `GM_FP_Test`. Both firearm bases and the shotgun notify use shared reload availability / transfer functions; firing still consumes magazine rounds. Normal tutorial reload uses finite reserve. Player, shared style widgets, ability, interaction and tutorial-controller assets retain their task-start hashes. See [implementation, configuration and validation](../Implementation/shared-key-prompts-and-reload-debug.md).

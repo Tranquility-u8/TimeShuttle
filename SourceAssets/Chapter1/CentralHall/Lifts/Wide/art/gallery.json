@@ -1,0 +1,36 @@
+{
+  "SM_LiftGalleryWest": {
+    "pivot_cm": [
+      -3000,
+      -3930,
+      700
+    ],
+    "slots": [
+      "Joint",
+      "Graphite",
+      "Alloy",
+      "Panel",
+      "WallCool",
+      "Marker",
+      "Seal"
+    ],
+    "triangles": 1824
+  },
+  "SM_LiftGalleryEast": {
+    "pivot_cm": [
+      3000,
+      -3930,
+      700
+    ],
+    "slots": [
+      "Joint",
+      "Graphite",
+      "Alloy",
+      "Panel",
+      "WallCool",
+      "Marker",
+      "Seal"
+    ],
+    "triangles": 1832
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "id": "20261212-lifts",
+  "date": "2026-12-12",
+  "map": "/Game/Maps/Map_LabV39",
+  "engine": "UE 5.6.1",
+  "compilation": {
+    "errors": 0,
+    "warnings": 0,
+    "layout_verified": 34
+  },
+  "auto": {
+    "seconds": 110.014,
+    "samples": 1080,
+    "shafts": 10,
+    "all_opened": 20,
+    "labels": [
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pass_through": 49,
+    "physical_stops": 40,
+    "virtual_stops": 47,
+    "after_two_returned": 17,
+    "fully_closed": 38,
+    "peak_leaf_error_cm": 0.0001,
+    "median_hold_seconds": 6.005,
+    "invariant_errors": {}
+  },
+  "player_input": {
+    "method": "In PIE the harness positions and aims the player, injects bound IA_Interact press and release, and supplies movement input through both thresholds. Blueprint performs dispatch and floor transfer.",
+    "routes": {
+      "ride": {
+        "done": true,
+        "reached": [
+          -1610.0,
+          -3777.04,
+          630.15
+        ],
+        "focus": [
+          true,
+          true
+        ],
+        "requested": 2,
+        "z_before": 90.95,
+        "z_after": 630.95,
+        "delta_cm": 540.0
+      },
+      "down": {
+        "done": true,
+        "reached": [
+          -1610.0,
+          -3777.19,
+          90.15
+        ],
+        "focus": [
+          true,
+          true
+        ],
+        "requested": 1,
+        "z_before": 630.95,
+        "z_after": 90.95,
+        "delta_cm": -540.0
+      }
+    }
+  },
+  "obstruction": {
+    "held_while_occupied_s": 7.109,
+    "interrupted_at_alpha": 0.804357284946101,
+    "reopened": 1.0,
+    "departed": true
+  },
+  "standalone_temp_only": {
+    "allStandalone": true,
+    "allowed": true,
+    "matchesSeed": true,
+    "idle": true,
+    "cycles": true,
+    "maxTwo": true
+  },
+  "fresh_editor": {
+    "authoring_module": false,
+    "links": 10,
+    "doors": 20,
+    "active_waves": [
+      "SW_LiftClose",
+      "SW_LiftDown",
+      "SW_LiftOpen",
+      "SW_LiftPress",
+      "SW_LiftRide",
+      "SW_LiftUp"
+    ],
+    "video_frame_events": {
+      "arrival": 61,
+      "opening": 70,
+      "held": 127,
+      "closing": 271,
+      "closed": 338,
+      "frames": 391,
+      "fps": 24
+    },
+    "hold_seconds": 6.0,
+    "game_log_errors": 0,
+    "shut_down": true
+  },
+  "limits": [
+    "Single-player PIE only. No packaged, network or full story playthrough.",
+    "Cabin relocation between closed landing replicas. No physically moving shared platform.",
+    "The preview uses the original audio assets mixed to the measured frame events. It is not a recording of the system output.",
+    "Virtual shadow map overflow in the test environment. No renderer setting changes."
+  ]
+}

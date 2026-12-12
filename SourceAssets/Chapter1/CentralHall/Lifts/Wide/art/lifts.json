@@ -1,0 +1,43 @@
+{
+  "models": {
+    "SM_LiftCabWide": {
+      "triangles": 26762,
+      "min_uv_det": 0.9996037614533861,
+      "bounds_cm": [
+        [
+          -120.48,
+          -266.1,
+          -1.08
+        ],
+        [
+          120.48,
+          13.0,
+          291.6
+        ]
+      ],
+      "slots": [
+        "TC_Alloy",
+        "TC_Brushed",
+        "TC_Ceramic",
+        "TC_Graphite",
+        "TC_Lens",
+        "TC_Optic",
+        "TC_Seal",
+        "TC_Slate",
+        "TC_Support"
+      ],
+      "fbx": "SM_LiftCabWide.fbx"
+    }
+  },
+  "material_slots": {
+    "TC_Alloy": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Alloy",
+    "TC_Brushed": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Brushed",
+    "TC_Ceramic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Ceramic",
+    "TC_Graphite": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Graphite",
+    "TC_Lens": "/Game/Environment/LabR17/Lifts/M_LiftCabLights",
+    "TC_Optic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Optic",
+    "TC_Seal": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Seal",
+    "TC_Slate": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Slate",
+    "TC_Support": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Support"
+  }
+}

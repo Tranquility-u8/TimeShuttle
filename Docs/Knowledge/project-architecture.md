@@ -1,5 +1,9 @@
 # 当前项目架构
 
+- LIFT-001（20261212-lift-wide）在 Map_LabV39 使用 SM_LiftCabWide 和两面 SM_LiftGallery 连墙，20 个 BP_LiftDoor 保留原配对。内屏和换层键位于轿内前门右侧。固定墙端楼层号随建模生成。[配置与测量](../Implementation/lab-lifts.md)。
+
+- 大厅电梯（2026-12-12，LIFT-001，20261212-lifts）由 `/Game/Blueprints/Lifts/BP_LiftDoor` 运行。Map_LabV39 的 10 台主门各用 LinkedDoor 认领同列上层门，独立随机流，主门维护实时楼层，PhysicalFloor 属于各门。原生交互区和 F 键支持呼梯、选择另一实体层。见[配置与局限](../Implementation/lab-lifts.md)。
+
 - 非战斗 NPC（2026-12-12，NPC-001，20261212-npc-routes）位于 `/Game/Blueprints/NPC`。BP_NPC_Default 直接继承 Character，Rest 仅播放坐姿，Patrol 和 Guide 使用 BP_NPC_AIController、BT_NPC、BB_NPC 和独立行走动画。路线 Actor 保存索引与方向，每个行动者单独分配。AC_Task_GuideNPC 继承 AC_MissionTask，按 MissionFlow.Roles 与段号启动并按请求编号收尾。见[配置与分层](../Implementation/npc-routes.md)。
 
 - 场景与主线入口分离（2026-11-21）：`Core/Session/BFL_SceneSession` 集中判定主线会话；LabV39 直接 Play / Play From Here 默认自由测试，`Session/SceneSession.PreviewMainStory` 可为下一次运行启用主线预览。主菜单新游戏显式传入 `MainStory?HideMinimap`，教学往返沿用 `ChapterTraining` / `ChapterReturn`。章节任务及第二房间导演按会话启动，Lab 玩家模式相应选择 Chapter1 / Combat；场景锚点和章节内部流程仍保留。见 [场景测试与主线会话](../Implementation/scene-session.md)。

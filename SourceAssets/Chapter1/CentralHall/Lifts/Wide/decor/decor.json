@@ -1,0 +1,112 @@
+{
+  "models": {
+    "SM_LiftBin": {
+      "triangles": 5416,
+      "min_uv_det": 0.9999945188841934,
+      "bounds_cm": [
+        [
+          -20.0,
+          -19.93,
+          0.0
+        ],
+        [
+          20.0,
+          19.27,
+          79.4224
+        ]
+      ],
+      "slots": [
+        "TC_Alloy",
+        "TC_Amber",
+        "TC_Brushed",
+        "TC_Ceramic",
+        "TC_Graphite",
+        "TC_Seal",
+        "TC_Slate"
+      ],
+      "fbx": "SM_LiftBin.fbx",
+      "footprint_cm": [
+        40,
+        39.2,
+        79.4224
+      ],
+      "radial_extent_cm": 25.93
+    },
+    "SM_LiftPlanter": {
+      "triangles": 29650,
+      "min_uv_det": 0.9999882693518884,
+      "bounds_cm": [
+        [
+          -41.0424,
+          -39.7106,
+          0.0
+        ],
+        [
+          38.6351,
+          37.0716,
+          144.1716
+        ]
+      ],
+      "slots": [
+        "LiftLeafDark",
+        "LiftLeafGreen",
+        "LiftLeafVein",
+        "TC_Alloy",
+        "TC_Amber",
+        "TC_Brushed",
+        "TC_Ceramic",
+        "TC_Graphite",
+        "TC_Seal",
+        "TC_Slate"
+      ],
+      "fbx": "SM_LiftPlanter.fbx",
+      "footprint_cm": [
+        52.28,
+        52.28,
+        48.06
+      ],
+      "radial_extent_cm": 41.098
+    }
+  },
+  "material_slots": {
+    "LiftLeafDark": "/Game/Environment/LabR17/Lifts/MI_LiftLeafDark",
+    "LiftLeafGreen": "/Game/Environment/LabR17/Lifts/MI_LiftLeafGreen",
+    "LiftLeafVein": "/Game/Environment/LabR17/Lifts/MI_LiftLeafVein",
+    "TC_Alloy": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Alloy",
+    "TC_Amber": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Amber",
+    "TC_Brushed": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Brushed",
+    "TC_Ceramic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Ceramic",
+    "TC_Graphite": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Graphite",
+    "TC_Seal": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Seal",
+    "TC_Slate": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Slate"
+  },
+  "custom_materials": {
+    "LiftLeafDark": {
+      "color_linear": [
+        0.021,
+        0.096,
+        0.048
+      ],
+      "roughness": 0.43,
+      "metallic": 0
+    },
+    "LiftLeafGreen": {
+      "color_linear": [
+        0.041,
+        0.182,
+        0.073
+      ],
+      "roughness": 0.38,
+      "metallic": 0
+    },
+    "LiftLeafVein": {
+      "color_linear": [
+        0.158,
+        0.302,
+        0.089
+      ],
+      "roughness": 0.49,
+      "metallic": 0
+    }
+  }
+}

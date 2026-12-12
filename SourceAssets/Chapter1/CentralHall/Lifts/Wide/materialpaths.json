@@ -1,0 +1,22 @@
+{
+ "TC_Alloy": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Alloy",
+ "TC_Brushed": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Brushed",
+ "TC_Ceramic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Ceramic",
+ "TC_Graphite": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Graphite",
+ "TC_Lens": "/Game/Environment/LabR17/Lifts/M_LiftCabLights",
+ "TC_Optic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Optic",
+ "TC_Seal": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Seal",
+ "TC_Slate": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Slate",
+ "TC_Support": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Support",
+ "LiftLeafDark": "/Game/Environment/LabR17/Lifts/MI_LiftLeafDark",
+ "LiftLeafGreen": "/Game/Environment/LabR17/Lifts/MI_LiftLeafGreen",
+ "LiftLeafVein": "/Game/Environment/LabR17/Lifts/MI_LiftLeafVein",
+ "TC_Amber": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Amber",
+ "Joint": "/Game/Environment/Chapter1/CentralHall/Environment/Materials/MI_HallSeam",
+ "Graphite": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellGraphite",
+ "Panel": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellPanel",
+ "WallCool": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellShadow",
+ "Alloy": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellSteel",
+ "Seal": "/Game/Environment/Chapter1/ParticleLab/Materials/MI_LabShellSeal",
+ "Marker": "/Game/Environment/LabR17/Lifts/M_LiftMarker"
+}

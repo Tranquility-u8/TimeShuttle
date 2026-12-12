@@ -1,0 +1,266 @@
+{
+  "id": "LIFT-001",
+  "task": "20261212-lift-wide",
+  "date": "2026-12-12",
+  "map": "/Game/Maps/Map_LabV39",
+  "engine": "UE 5.6.1",
+  "units": "cm",
+  "bp": {
+    "status": "BS_UpToDate",
+    "errors": 0,
+    "warnings": 0,
+    "totalGraphs": 35,
+    "changed": [
+      "ResolveLiftArea",
+      "ShowPosition"
+    ],
+    "baVerified": true
+  },
+  "assets": {
+    "SM_LiftCabWide": [
+      [
+        [
+          -120.48,
+          -266.1,
+          -1.08
+        ],
+        [
+          120.48,
+          13.0,
+          291.6
+        ]
+      ],
+      0
+    ],
+    "SM_LiftBin": [
+      [
+        [
+          -20.0,
+          -19.93,
+          0.0
+        ],
+        [
+          20.0,
+          19.27,
+          79.422
+        ]
+      ],
+      1
+    ],
+    "SM_LiftPlanter": [
+      [
+        [
+          -41.042,
+          -39.711,
+          0.0
+        ],
+        [
+          38.635,
+          37.072,
+          144.172
+        ]
+      ],
+      1
+    ],
+    "SM_LiftGalleryWest": [
+      [
+        [
+          -1902.0,
+          -262.5,
+          -700.0
+        ],
+        [
+          1648.85,
+          1700.0,
+          700.0
+        ]
+      ],
+      16
+    ],
+    "SM_LiftGalleryEast": [
+      [
+        [
+          -1648.85,
+          -262.5,
+          -700.0
+        ],
+        [
+          1902.5,
+          1700.0,
+          700.0
+        ]
+      ],
+      16
+    ]
+  },
+  "cold": {
+    "noAuthoringPlugin": true,
+    "doors": 20,
+    "pairs": 10,
+    "props": 16,
+    "localLights": 8
+  },
+  "dimensions": {
+    "clearWidthAtRail": 226.0,
+    "wallWidth": 239.9,
+    "rearRailY": -256.0,
+    "frontConsoleY": -11.16,
+    "sideWallX": 119.95,
+    "opening": 160.0,
+    "doorPitch": 260.0
+  },
+  "capacity": {
+    "door": "L1_Lower",
+    "playerRadius": 48.0,
+    "playerHalfHeight": 88.0,
+    "layout": [
+      [
+        -58,
+        -79,
+        82,
+        "Quinn",
+        0.08
+      ],
+      [
+        58,
+        -79,
+        98,
+        "Quinn",
+        0.48
+      ],
+      [
+        -52,
+        -200,
+        83,
+        "Manny",
+        0.68
+      ],
+      [
+        52,
+        -200,
+        99,
+        "Manny",
+        0.27
+      ]
+    ],
+    "minPairGap": 8.0,
+    "minSideGap": 7.0,
+    "minRearGap": 8.0,
+    "minDoorGap": 31.0,
+    "allClear": true,
+    "animationAdvanced": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "probes": {
+    "walkableRows": 4,
+    "callAreas": 20,
+    "unobstructedStandingPoints": 80,
+    "framesWithFourCharacters": 4,
+    "allOffThreshold": true
+  },
+  "routes": {
+    "seconds": 110.0,
+    "samples": 1101,
+    "doorsFullyOpen": 20,
+    "passThrough": 49,
+    "maxSimulatedStops": 2,
+    "labels": [
+      -2,
+      -1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "uninterruptedHolds": 38,
+    "holdSeconds": 6.0,
+    "coverage": {
+      "multipleShafts": true,
+      "paired": true,
+      "bothVirtualStops": true,
+      "allLabels": true,
+      "holdNearSix": true,
+      "samplingGapUnderHalfSecond": true
+    },
+    "errors": {}
+  },
+  "journeys": [
+    {
+      "heightChange": 540.0,
+      "buttonCenters": [
+        "x: -1714.000038, y: -3891.999756, z: 127.000002",
+        "x: -1710.000038, y: -3912.499756, z: 123.000002"
+      ],
+      "prompts": [
+        "(Name(\"Interaction\"), Text(\"\"), Text(\"Call elevator up\"), True)",
+        "(Name(\"Interaction\"), Text(\"\"), Text(\"Ride to 2\"), True)"
+      ],
+      "walkIn": [
+        -1610.0,
+        -4008.99,
+        90.95
+      ],
+      "arrival": [
+        -1610.0,
+        -4008.99,
+        630.95
+      ],
+      "walkOut": [
+        -1610.0,
+        -3777.64,
+        630.15
+      ]
+    },
+    {
+      "heightChange": -540.0,
+      "buttonCenters": [
+        "x: -1714.000038, y: -3891.999756, z: 646.000000",
+        "x: -1710.000038, y: -3912.499756, z: 663.000000"
+      ],
+      "prompts": [
+        "(Name(\"Interaction\"), Text(\"\"), Text(\"Call elevator down\"), True)",
+        "(Name(\"Interaction\"), Text(\"\"), Text(\"Ride to 1\"), True)"
+      ],
+      "walkIn": [
+        -1610.0,
+        -4009.15,
+        630.95
+      ],
+      "arrival": [
+        -1610.0,
+        -4009.15,
+        90.95
+      ],
+      "walkOut": [
+        -1610.0,
+        -3777.11,
+        90.15
+      ]
+    }
+  ],
+  "blockedSeconds": 7.114,
+  "reopened": true,
+  "video": {
+    "frames": 668,
+    "fps": 24,
+    "seconds": 27.833,
+    "projectAudioMixed": true
+  },
+  "limits": [
+    "Four temporary mannequins were a capacity test only. Ride transfer supports the local player only.",
+    "Unpackaged editor PIE, no network, no story validation.",
+    "An editor-only placement probe crashed once before map save. Reload and PIE succeeded. Virtual shadow map warnings observed."
+  ],
+  "sha256": {
+    "Blueprints/Lifts/BP_LiftDoor.uasset": "30e7a63af332423ad66f79c6b7b1860c2ea5bc5ca2dd5cacf4015a213e4374ef",
+    "Maps/Map_LabV39.umap": "3ff7564b170457dfa2c2cd8c62be616994077be28d94ba0f42615c34642cdf54"
+  }
+}

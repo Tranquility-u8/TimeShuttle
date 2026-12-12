@@ -1,0 +1,134 @@
+{
+  "models": {
+    "SM_LiftPortal": {
+      "triangles": 13628,
+      "min_uv_det": 0.999995710059693,
+      "bounds_cm": [
+        [
+          -114.6,
+          -206.0,
+          -1.1
+        ],
+        [
+          99.7,
+          13.0,
+          291.6
+        ]
+      ],
+      "slots": [
+        "TC_Alloy",
+        "TC_Brushed",
+        "TC_Ceramic",
+        "TC_Graphite",
+        "TC_Lens",
+        "TC_Optic",
+        "TC_Seal",
+        "TC_Slate",
+        "TC_Support"
+      ],
+      "fbx": "SM_LiftPortal.fbx"
+    },
+    "SM_LiftLeafA": {
+      "triangles": 1216,
+      "min_uv_det": 0.9999121427536011,
+      "bounds_cm": [
+        [
+          -79.95,
+          0.87,
+          1.08
+        ],
+        [
+          -0.18,
+          4.99,
+          269.35
+        ]
+      ],
+      "slots": [
+        "TC_Alloy",
+        "TC_Brushed",
+        "TC_Index",
+        "TC_Seal",
+        "TC_Slate",
+        "TC_Support"
+      ],
+      "fbx": "SM_LiftLeafA.fbx"
+    },
+    "SM_LiftLeafB": {
+      "triangles": 1216,
+      "min_uv_det": 0.94622802734375,
+      "bounds_cm": [
+        [
+          0.18,
+          0.87,
+          1.08
+        ],
+        [
+          79.95,
+          4.99,
+          269.35
+        ]
+      ],
+      "slots": [
+        "TC_Alloy",
+        "TC_Brushed",
+        "TC_Index",
+        "TC_Seal",
+        "TC_Slate",
+        "TC_Support"
+      ],
+      "fbx": "SM_LiftLeafB.fbx"
+    },
+    "SM_LiftCallUp": {
+      "triangles": 68,
+      "min_uv_det": 0.999998868064722,
+      "bounds_cm": [
+        [
+          -5.024,
+          -0.13,
+          -3.174
+        ],
+        [
+          5.024,
+          0.13,
+          3.174
+        ]
+      ],
+      "slots": [
+        "TC_Lens"
+      ],
+      "fbx": "SM_LiftCallUp.fbx"
+    },
+    "SM_LiftCallDown": {
+      "triangles": 68,
+      "min_uv_det": 0.999998868064722,
+      "bounds_cm": [
+        [
+          -5.024,
+          -0.13,
+          -3.174
+        ],
+        [
+          5.024,
+          0.13,
+          3.174
+        ]
+      ],
+      "slots": [
+        "TC_Lens"
+      ],
+      "fbx": "SM_LiftCallDown.fbx"
+    }
+  },
+  "material_slots": {
+    "TC_Alloy": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Alloy",
+    "TC_Brushed": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Brushed",
+    "TC_Ceramic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Ceramic",
+    "TC_Graphite": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Graphite",
+    "TC_Index": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Index",
+    "TC_Lens": "/Game/Environment/Chapter1/CentralHall/Environment/Materials/MI_HallStatusLens",
+    "TC_Optic": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Optic",
+    "TC_Seal": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Seal",
+    "TC_Slate": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Slate",
+    "TC_Support": "/Game/Environment/Chapter1/TemporalCalibration/Materials/MI_TC_Support"
+  }
+}
