@@ -1,5 +1,7 @@
 # 当前项目架构
 
+- 非战斗 NPC（2026-12-12，NPC-001，20261212-npc-routes）位于 `/Game/Blueprints/NPC`。BP_NPC_Default 直接继承 Character，Rest 仅播放坐姿，Patrol 和 Guide 使用 BP_NPC_AIController、BT_NPC、BB_NPC 和独立行走动画。路线 Actor 保存索引与方向，每个行动者单独分配。AC_Task_GuideNPC 继承 AC_MissionTask，按 MissionFlow.Roles 与段号启动并按请求编号收尾。见[配置与分层](../Implementation/npc-routes.md)。
+
 - 场景与主线入口分离（2026-11-21）：`Core/Session/BFL_SceneSession` 集中判定主线会话；LabV39 直接 Play / Play From Here 默认自由测试，`Session/SceneSession.PreviewMainStory` 可为下一次运行启用主线预览。主菜单新游戏显式传入 `MainStory?HideMinimap`，教学往返沿用 `ChapterTraining` / `ChapterReturn`。章节任务及第二房间导演按会话启动，Lab 玩家模式相应选择 Chapter1 / Combat；场景锚点和章节内部流程仍保留。见 [场景测试与主线会话](../Implementation/scene-session.md)。
 
 - Chapter 1 第二房间演出（2026-10-28）：`Map_LabV39` 的 `Ch1_R2_Sequence` 组合五个 `/Game/Blueprints/Cinematics/` 蓝图，提供入口看门、锁门交互、遮挡柜爆开、四块物理落板与危险区时停恢复。镜头、掉落物和原生时停调用独立封装；目标物体、焦点、时长与速度可在实例修改。复用原 `AC_TimeAbility`、`AC_PlayerControlLocks`，锁门只新增子类，未修改共享门父类。无制作插件的冷重载、输入触发及连续走出出口通过；替换模型后仍需复核碰撞和落点。见 [演出实现与验收边界](../Implementation/chapter1-room2-cinematic.md)。

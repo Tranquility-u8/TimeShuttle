@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-12",
+  "engine": "5.6.1-44394996+++UE5+Release-5.6",
+  "method": "PIE on the saved demo map and a temporary GM_FP test copy. The harness moves the player pawn. NPC movement and mission progression are Blueprint driven. Edge cases call the task or guide, and temporarily edit PIE spline points.",
+  "results": {
+    "demo-final": {
+      "player": "/Script/Engine.DefaultPawn",
+      "seconds": 20.02,
+      "samples": 149,
+      "patrolTargets": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        2
+      ],
+      "pausedSeconds": 2.93,
+      "pausedDriftCm": 0,
+      "heldTarget": 1,
+      "positionAtPause": [
+        -34.31,
+        130,
+        90.15
+      ],
+      "endLocation": [
+        1164.62,
+        95.6,
+        90.15
+      ],
+      "arrivedTicket": 2,
+      "endTasks": [
+        [
+          "EscortA",
+          "<NUM_MissionTaskState.SUCCEEDED: 2>",
+          ""
+        ],
+        [
+          "EscortB",
+          "<NUM_MissionTaskState.SUCCEEDED: 2>",
+          ""
+        ]
+      ],
+      "flow": "<NUM_MissionFlowState.COMPLETED: 2>"
+    },
+    "player-final": {
+      "player": "/Game/Blueprints/Player/BP_FPCharacter.BP_FPCharacter_C",
+      "seconds": 20.07,
+      "samples": 148,
+      "patrolTargets": [
+        0,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "pausedSeconds": 2.93,
+      "pausedDriftCm": 0,
+      "heldTarget": 1,
+      "positionAtPause": [
+        -34.7,
+        130,
+        90.15
+      ],
+      "endLocation": [
+        1164.48,
+        95.74,
+        90.15
+      ],
+      "arrivedTicket": 2,
+      "endTasks": [
+        [
+          "EscortA",
+          "<NUM_MissionTaskState.SUCCEEDED: 2>",
+          ""
+        ],
+        [
+          "EscortB",
+          "<NUM_MissionTaskState.SUCCEEDED: 2>",
+          ""
+        ]
+      ],
+      "flow": "<NUM_MissionFlowState.COMPLETED: 2>"
+    }
+  },
+  "checks": {
+    "demo-final initial hold": true,
+    "demo-final patrol reverses": true,
+    "demo-final walk animation and speed": true,
+    "demo-final rest playback loops": true,
+    "demo-final held index and location": true,
+    "demo-final resumed same target": true,
+    "demo-final mission handoff": true,
+    "demo-final reached second destination": true,
+    "player-final initial hold": true,
+    "player-final patrol reverses": true,
+    "player-final walk animation and speed": true,
+    "player-final rest playback loops": true,
+    "player-final held index and location": true,
+    "player-final resumed same target": true,
+    "player-final mission handoff": true,
+    "player-final reached second destination": true,
+    "unassigned actor idles with project pawn": true,
+    "no seated controller": true,
+    "separate controllers": true,
+    "invalid and duplicate requests refused": true,
+    "ticket ownership": true,
+    "reject 0 and 1 control point": true,
+    "task abort while moving": true,
+    "unreachable leg failed": true,
+    "late result cannot interrupt replacement": true,
+    "editor checks and compile": true,
+    "graph formatting": true,
+    "native load": true,
+    "direct dependency isolation": true,
+    "acceptance log": true,
+    "savegames unchanged": true
+  },
+  "passed": 31,
+  "total": 31
+}

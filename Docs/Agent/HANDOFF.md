@@ -15,6 +15,13 @@
 
 ## 最近交接
 
+### 2026-12-12 · Codex · NPC-001 · 独立非战斗 NPC 与分段引导 · 已保存并验证
+
+- **目标与决定**　复核指定视频的路径控制点、索引换向、AI MoveTo 和中断处理。休息角色单动画，巡逻与引导共用独立 NPC 行为树。引导由任务选段，玩家离开时保持目标。
+- **实际改动**　dev/Chapter1，基准 be3fb22d，未提交。新增 Blueprints/NPC、Animations/NPC、Tests/NPC 下共 17 项 UE 资产及 SourceAssets/NPC/GroundSit 动作来源。既有 Map_Menu 和 Map_MenuExample 工作树状态保留，未改 Enemy、任务基类、正式地图或插件。无未保存任务包。
+- **验证**　20261212-npc-routes 在 UE 5.6.1 新进程卸载临时制作工具后复测。Map_NPC_Routes 从 PlayerStart 运行两段，另在临时场景用 GM_FP、BP_FPCharacter 和回溯管理器验证。脚本控制玩家位置，NPC 由自身蓝图运行。旧回调误停新段已复现并修复。见[配置、测试与验证边界](../Implementation/npc-routes.md)。
+- **下一步**　本轮完结。正式接入某关时按关卡导航布点，独立路线按 NPC 分配，再绑定 MissionFlow 角色。未做正式关卡布置、多人或打包验收。
+
 ### 2026-12-01 · Gemini (Antigravity) · Blender 5.3 Game-Ready 全套灾后模型 + 真实 3D 掏空破损墙体替换与 Map_LabV39 灾后版最终落地 · 已完成待验收
 
 - **目标与决定**　在用户批准 `AssetBridge` 双标杆后，全量采用 **Blender 5.3 RTX 5080 OPTIX（高精建模 + 2K PBR 烘焙 BaseColor / DirectX Normal / ORM / Emissive + 真实布料物理模拟 + UCX 碰撞）→ `Plugins/AssetBridge` → UE 5.6** 流程，完成中央大厅全部 18 件 Game-Ready 灾后资产生产（含 **真实 3D 掏空破损替换墙** 与 **原生壁面内衬精准开洞替换版**），在 `/Game/Maps/Map_LabV39` 落地审美最大化的灾后版本；同时严格保持 `/Game/Maps/Map_LabV39_rebuilded` 作为完好重建实验室备份 100% 不变，且不改动周边小房间及既有门/蓝图/触发器。

@@ -1,0 +1,74 @@
+{
+  "id": "groundsit_idle_loop",
+  "name": "GroundSit_Idle_Loop",
+  "file": "clips/groundsit_idle_loop.glb",
+  "category": "idle",
+  "weapon": "any",
+  "source": "@quaternius_ual1/UAL1_RM.glb#GroundSit_Idle_Loop_Armature.001",
+  "sig": "21405544:1781637285",
+  "test": false,
+  "frames": 41,
+  "duration": 1.333,
+  "travel": {
+    "fwd": -0.0,
+    "left": 0.0,
+    "turn_deg": 0.0
+  },
+  "in_place": true,
+  "hits": [],
+  "react": {
+    "hit": {
+      "onset": 0.0,
+      "peak": 0.167,
+      "push_dir": [
+        0.0,
+        -1.0
+      ],
+      "push_mag": 0.014,
+      "push_src": "head",
+      "root_disp": 0.0
+    },
+    "evade": {
+      "dodge_dir": [
+        0.0,
+        -1.0
+      ],
+      "dodge_dist": 0.0,
+      "t_clear": 0.0,
+      "t_peak": 0.0,
+      "duck": 0.0
+    },
+    "block": {
+      "guard_t": 0.0,
+      "guard_h": 0.432,
+      "arm": "left"
+    }
+  },
+  "retarget": {
+    "profile": "local",
+    "mode": "frames",
+    "version": 3,
+    "mapped_bones": 64
+  },
+  "pack": "quaternius_ual1",
+  "pack_label": "Quaternius UAL1",
+  "pack_test": false,
+  "licence": {
+    "licence": "CC0 1.0",
+    "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "Universal Animation Library by Quaternius",
+    "url": "https://quaternius.itch.io/universal-animation-library",
+    "changes": "retargeted onto the character, resampled to 30 fps",
+    "label": "Quaternius UAL1"
+  },
+  "origin": "pack",
+  "src_name": "GroundSit_Idle_Loop",
+  "hits_all": [],
+  "hits_auto": [],
+  "hits_manual": false,
+  "contact": null,
+  "tags": [
+    "in_place"
+  ],
+  "overridden": false
+}
