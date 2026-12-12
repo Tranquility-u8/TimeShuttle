@@ -21,6 +21,61 @@
 - **实际改动**　dev/Chapter1，基准 be3fb22d，未提交。新增 Blueprints/NPC、Animations/NPC、Tests/NPC 下共 17 项 UE 资产及 SourceAssets/NPC/GroundSit 动作来源。既有 Map_Menu 和 Map_MenuExample 工作树状态保留，未改 Enemy、任务基类、正式地图或插件。无未保存任务包。
 - **验证**　20261212-npc-routes 在 UE 5.6.1 新进程卸载临时制作工具后复测。Map_NPC_Routes 从 PlayerStart 运行两段，另在临时场景用 GM_FP、BP_FPCharacter 和回溯管理器验证。脚本控制玩家位置，NPC 由自身蓝图运行。旧回调误停新段已复现并修复。见[配置、测试与验证边界](../Implementation/npc-routes.md)。
 - **下一步**　本轮完结。正式接入某关时按关卡导航布点，独立路线按 NPC 分配，再绑定 MissionFlow 角色。未做正式关卡布置、多人或打包验收。
+### 2026-12-12 · Codex · 第一章灯具与光源对齐 · 复载、验收图册和只读检查完成
+
+- **目标与决定**　按用户授权检查 Map_LabV39 的 309 个灯光组件。校正 91 个直接照明光源，其中 16 处补出光口，4 处转正原灯罩。保留已关闭的灯、环境底光、窗景、水面、火光与演出。未增加实时光源。
+- **实际改动**　dev/Chapter1 基于 be3fb22d，未提交。Content/Maps/Map_LabV39.umap 与 Content/Environment/Chapter1/Aftershock/Meshes/ 下 9 个新网格已保存。SourceAssets/Chapter1/Aftershock/ 新增 GalleryLuminaires.blend、生成和布灯脚本、灯面索引、verify_fixtures.py 和 README.md，相关安装脚本共用同一组灯位。外层工作区 output/time-shuttler/chapter1-aftershock/ 下 Luminaires.html、index.html、Verification.md、Chapter1-Review.zip 为本轮验收入口，Backup/Map_LabV39-before-fixtures.umap 为该轮回退点。
+- **验证**　UE 5.6 复载，Map Check 零错误零警告。连廊旧值复测偏差 59.27°，新版 91 项最大偏差 0.26°。等组件加载后两次 4667 点碰撞采样与原图一致。隔离存档 PIE 分段检查苏醒、低通道、时停坍塌、北门、楼梯、主控室和两侧通道共 30 个移动目标，训练与部署分别载入。Omen 注视 89 次采样附着稳定。核对 118 个固定机位和离线包。两版均有 VSM 溢出警告和离屏 PIE 启动模式日志错误。未测打包版、连续全程及帧率。
+- **下一步**　本轮完成。日后移动灯具请按 SourceAssets/Chapter1/Aftershock/README.md 复查。外层工作区 tmp/ch1-aftershock/verify_lamps.py 留存核验过程，门和楼梯等组件尚未就绪时的初次采样在同目录 FixtureFinal-collision-before-components-ready.json，正式结果取复载稳定后的两次采样。
+
+### 2026-12-12 · Codex · 第一章灯具与光源对齐 · 关卡已保存，复测中
+
+- **目标与决定**　用户授权从连廊壁灯扩展到当前实验室全场景，按真实灯具校正点位和方向，保留关键引导。用 UE 导出的灯罩表面、材质和光源轴线交叉核对，分开处理窗景、火焰、反光和演出。
+- **实际改动**　dev/Chapter1 基于 be3fb22d，未提交。已保存 Content/Maps/Map_LabV39.umap（13b3e28b0a5e），灯光布局及模型源文件在 SourceAssets/Chapter1/Aftershock/，新增 9 个无碰撞装饰网格在 Content/Environment/Chapter1/Aftershock/Meshes/。外层工作区 output/time-shuttler/chapter1-aftershock/Backup/Map_LabV39-before-fixtures.umap 哈希与改动前一致。未改蓝图、剧情或其他地图。
+- **验证**　预览里核对 309 个灯光组件，分三版校正矩形光长轴、挂灯和灯罩、训练门及楼梯脚灯、Omen 后墙洗墙灯。新灯罩共享原材质图集，沿用原有光源。外层工作区 tmp/ch1-aftershock/fixtures.py 和 preview_light.py 含取景和复测脚本。
+- **下一步**　重新加载已保存关卡，比较灯面、碰撞和 PIE 路线，再制作同机位验收图。
+
+### 2026-12-12 · Codex · 第一章两间实验室调暗、玻璃连廊两端顶板与窗边白带修复完成
+
+- **目标与决定**　根据用户实机 04 的两张标注，复查北门上方和对侧顶棚、沿窗白边。保留昏暗风格，管口、时钟、出口、窗外天光与室内顶灯仍可辨认。
+- **实际改动**　dev/Chapter1 基于 be3fb22d，未提交。Content/Maps/Map_LabV39.umap 已保存，SHA-256 前缀 06a5b3b04a69。SourceAssets/Chapter1/Aftershock/ 的 install.py 同步 11 盏灯强度，build_gallery_lining.py、GallerySoffits.blend、soffits.json、两份 FBX 和 install_gallery_lining.py 对应 Content/Environment/Chapter1/Aftershock/Meshes 两个弧形吊顶。使用 MI_HallSoffit 和两盏无阴影补光。窗边原有材质，临时标色与关太阳光复拍定位为直射亮带。5 个地板组件改用室内通道，48 盏现有大厅灯保留原通道并同时照亮地板，太阳光不动。无蓝图、剧情、碰撞和导航改动。外层工作区 output/time-shuttler/chapter1-aftershock/Backup 保留初版和本轮两份阶段地图。
+- **验证**　复载 Map_LabV39，Map Check 0 错误 0 警告。对比 3154 个原对象的指定字段及 4667 个命中采样，结果一致。单独复查 53 处照明通道。隔离 PIE 分段从苏醒、管道和坍塌到北门、大厅、主控室、训练与部署，9 段 24 个移动目标通过，时停恢复、开门、调节器装备成功。原有 VSM 溢出警告和 PIE 启动播放模式日志仍出现，未测打包、全程连续通关及帧率。两侧小路及 Omen 注视测试见前一阶段。外层工作区 tmp/ch1-aftershock/ 为离屏检查及图册脚本。
+- **下一步**　制作和自动化复查完成。外层工作区 output/time-shuttler/chapter1-aftershock/Revision.html 有 25 组本轮对比，index.html 更新全章 63 组，有交叉链接。重点看连廊 01、03、07、09、10、11。Chapter1-Review.zip 已校验 258 个文件。等待用户美术验收。
+
+### 2026-12-12 · Codex · 第一章前两房间回调亮度，连廊检查中
+
+- **目标与决定**　用户反馈前两间过亮，整体应昏暗。另要求检查北门外连廊窗边和顶棚白色块并修复。
+- **实际改动**　dev/Chapter1 基于 be3fb22d，未提交。只改新增灯组内 11 个灯强度，同步 SourceAssets/Chapter1/Aftershock/install.py，定向保存 Content/Maps/Map_LabV39.umap。外层 output/time-shuttler/chapter1-aftershock/Backup/Map_LabV39-before-dimming.umap 保留上轮版本，Map_LabV39-before-bridge.umap 是调暗后检查连廊前的阶段版。
+- **验证**　复载 3191 个对象，采集字段中仅指定 11 处灯强变化。4667 个碰撞采样不变，PIE 分段通过苏醒、蹲行、坍塌、时停恢复、北门通行。与上次 PIE 画面同一区域的显示灰度均值约下降 45% 和 54%。
+- **下一步**　根据用户截图定位连廊窗边与顶棚的亮块，修复后更新对照图册。
+
+### 2026-12-12 · Codex · 第一章实验室美术、大厅墙面与 Omen 战损 · 已保存待美术验收
+
+- **目标与决定**　按用户追加要求，大厅饰面完成后在 Omen 主控室制作局部轻损。仅上半球斜擦伤、一扇观察窗裂纹、局部护板和碎片，保留眼环、观测室结构和中央视线。
+- **实际改动**　dev/Chapter1 基于 be3fb22d，未提交。Content/Maps/Map_LabV39.umap 已保存，SHA-256 前缀 b8b4163e。Content/Environment/Chapter1/Aftershock/ 共 21 个专用资产，SourceAssets/Chapter1/Aftershock/ 内有 LaboratoryAftershock.blend、HallReturns.blend、OmenAftershock.blend 及配套脚本、FBX 和纹理。14 个无碰撞网格与 23 盏不投影矩形灯使用 Chapter1Aftershock 标签。新增 Art_Aftershock_Patina 附着到 LabV39_Omen_ShellUpper，无蓝图改动。训练与完好地图文件哈希不变。无本轮待保存包。外层 output/time-shuttler/chapter1-aftershock/Backup/ 下 Map_LabV39.umap 是最初原版，另两份是阶段备份。
+- **验证**　最终复载 Map Check 0 错误 0 警告。3154 个原对象的抽查字段一致，4667 个碰撞采样一致。Map_LabV39 分段 PIE 通过苏醒区、低通道、时停恢复、北门、连廊、两楼梯、大厅、主控室门和调节器，加载训练首项与部署阶段。另测两条侧巷和 Omen 跟随、回正，89 个采样的伤痕附着无漂移。原版和新版离屏运行均有 VSM 溢出和 PIE 启动状态日志，未跑性能基准、打包版及不中断通关。外层 output/time-shuttler/chapter1-aftershock/index.html 收录 18 组实机、45 组同机位与 19 组特写筛选，Chapter1-Review.zip 已校验。详见同目录 Verification.md、Checks.json、Delivery-PIE.json 与 GazeNew-PIE.json。外层 tmp/ch1-aftershock/ 为临时测量和导出脚本。
+- **下一步**　实施和自动化验收完成。美术复核先看图册实机 01–03、11–18 及固定机位 16、47、65。保持未提交状态。
+
+### 2026-12-12 · Codex · 第一章大厅白墙修补与后续 Omen 轻损
+
+- **目标与决定**　用户补充要求检查玩家能靠近的白墙并尽量消除拼接痕迹，完成后再处理 Omen 房间和本体的轻度战损。
+- **实际改动**　仍为 dev/Chapter1 基于 be3fb22d，未提交。SourceAssets/Chapter1/Aftershock/HallReturns.blend 及对应 FBX、脚本和两个 UE 静态网格已保存。一层东西观察间内外、背巷、门洞与主控室两翼沿用原材质，补四盏有实体灯具的检修灯。Map_LabV39 定向保存，原始地图及两次阶段备份在外层 output/time-shuttler/chapter1-aftershock/Backup/。
+- **验证**　25 个候选视角定位漏白，修复穿过面板的竖条与门框白边，近看保留设计分格。新增 6 个 Actor，原有变换、碰撞状态与 4667 个采样均一致。墙面阶段地图 SHA-256 前缀 6ff0a790，原始图册正合并新需求。
+- **下一步**　核对侧廊 PIE 走查，按新要求处理核心区，保留 Omen 演出和主交互，交付完整图册。
+
+### 2026-12-12 · Codex · 第一章袭击后实验室 · Blender 制作及地图定向保存
+
+- **目标与决定**　按用户补充要求为前两间实验室重新打光，并提供实机截图、细节注释和改前同机位对照。保留顶灯、警报和原有火焰，为局部照明匹配灯板、检修灯或受损灯具，未改全局曝光。
+- **实际改动**　`dev/Chapter1` 基于 `be3fb22d`，未提交。新增 `SourceAssets/Chapter1/Aftershock/` 的 Blender 工程、脚本、FBX、PBR 图集及 `Content/Environment/Chapter1/Aftershock/` 对应资产。UE 5.6 定向保存 `Content/Maps/Map_LabV39.umap`，加入 `Chapter1/Aftershock` 下 10 组静态美术和 19 盏不投动态阴影的局部灯。未改蓝图、训练地图和完好图。
+- **验证**　原图备份哈希见上次记录。外层 `output/time-shuttler/chapter1-aftershock/` 的 Before 及 PIE-Original 为原图；北门实测单次 IA_Interact 可用，先前多次输入会开后再关。Blender 几何校验和 UE 包围盒对比通过，地图保存后 SHA-256 前缀 0615277f。
+- **下一步**　重开检查全部实例、碰撞和主线路线，交付逐机位图册。
+
+### 2026-12-12 · Codex · 第一章袭击后实验室 · 地图备份与现场测量
+
+- **目标与决定**　用户要求先备份再提升遭袭后的实验室美术且不影响功能，优先本机 Blender。按苏醒、校准室、玻璃廊、两层大厅与主控室入口检查，不改训练图和完好版。
+- **实际改动**　`dev/Chapter1` 基于 `be3fb22d`，未提交。外层 `output/time-shuttler/chapter1-aftershock/Backup/Map_LabV39.umap` 为改造前的 V2 灾后原图，哈希见同目录 hashes.json。外层 `tmp/ch1-aftershock/` 为专用离屏编辑器脚本及测量。
+- **验证**　SHA-256 与 HEAD 的 LFS 内容及当前磁盘完全相符。UE 5.6 实载 3154 个 Actor，取得原始画面、原场景物件边界和碰撞采样。改前已有虚拟阴影贴图局部光源溢出警告。
+- **下一步**　制作独立无碰撞美术组，检查同机位实际效果并复载、走查。
 
 ### 2026-12-01 · Gemini (Antigravity) · Blender 5.3 Game-Ready 全套灾后模型 + 真实 3D 掏空破损墙体替换与 Map_LabV39 灾后版最终落地 · 已完成待验收
 
