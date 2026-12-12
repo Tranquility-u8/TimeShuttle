@@ -1,0 +1,60 @@
+{
+  "SM_AftershockReturnWest": {
+    "pivot": [
+      -2400,
+      -1060,
+      240
+    ],
+    "slots": [
+      "Joint",
+      "Graphite",
+      "Alloy",
+      "Panel",
+      "WallCool",
+      "Lens"
+    ],
+    "bounds": [
+      [
+        -2890.0,
+        -3736.0,
+        0.0
+      ],
+      [
+        -1887.4500122070312,
+        1454.0,
+        495.0
+      ]
+    ],
+    "triangles": 1082,
+    "hash": "a6c0911d10626579268f1b330ba72801260a2828801d458b7bb40267f9a8adb9"
+  },
+  "SM_AftershockReturnEast": {
+    "pivot": [
+      2400,
+      -1060,
+      240
+    ],
+    "slots": [
+      "Joint",
+      "Graphite",
+      "Alloy",
+      "Panel",
+      "WallCool",
+      "Lens"
+    ],
+    "bounds": [
+      [
+        1887.4500122070312,
+        -3736.0,
+        0.0
+      ],
+      [
+        2935.0,
+        943.0,
+        495.0
+      ]
+    ],
+    "triangles": 1044,
+    "hash": "9fd7801a46d3b27167afe22705167de205ec8f38eedf994913dd4f6ab3d7d72a"
+  }
+}

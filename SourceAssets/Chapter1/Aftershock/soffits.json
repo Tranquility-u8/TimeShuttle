@@ -1,0 +1,58 @@
+{
+  "SM_AftershockSoffitWest": {
+    "pivot": [
+      -3350,
+      -4150,
+      1400
+    ],
+    "slots": [
+      "Joint",
+      "Ceiling",
+      "Alloy",
+      "Graphite",
+      "WallCool"
+    ],
+    "bounds": [
+      [
+        -4901.0,
+        -5240.856689453125,
+        1398.0499999523163
+      ],
+      [
+        -1884.0,
+        -3055.0,
+        1399.6599999964237
+      ]
+    ],
+    "triangles": 698,
+    "hash": "7c3c0cd8b669b66e9347cc29a7c96001aebdf5ef0cffa2003fd83bf9c865c344"
+  },
+  "SM_AftershockSoffitEast": {
+    "pivot": [
+      3350,
+      -4150,
+      1400
+    ],
+    "slots": [
+      "Joint",
+      "Ceiling",
+      "Alloy",
+      "Graphite",
+      "WallCool"
+    ],
+    "bounds": [
+      [
+        1884.0,
+        -5240.856689453125,
+        1398.0499999523163
+      ],
+      [
+        4900.435546875,
+        -3355.0,
+        1399.6599999964237
+      ]
+    ],
+    "triangles": 656,
+    "hash": "83e4951851dc16492d140f48a1843b3c23976d5c8191f03b0140a3e8e03f151e"
+  }
+}
