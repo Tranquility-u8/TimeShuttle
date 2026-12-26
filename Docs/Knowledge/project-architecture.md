@@ -187,6 +187,10 @@ S3 为四个固定的敌人骨骼模型，每人一个胸部弱点；S4 收为�
 
 2026-10-18 fixed layout: `BP_TrainingController` no longer has `MirrorShootingLayout` or `bLayoutMirrored`. `SetLayout` selects stage visuals without player-position-based transform rewriting, and `PrepareRetry` restores the original visual cache without an inverse reflection. `UpdateCombat` uses the placed spawn-proxy rotation, retaining the existing capsule-height offset and later normal AI movement/turning. See [tutorial implementation](../Implementation/training-room-tutorial.md).
 
+### 主菜单展示角色 · 2026-12-25
+
+`/Game/Maps/Map_MainMenu` 中带 `MainMenu.Character` 标签的 `R01_Kairos` 是独立的 SkeletalMeshActor。它使用 `SKM_Kairos`、专用骨架 `SK_Kairos` 和原地循环动画 `A_Kairos_MenuWalk`。玩家蓝图和第一人称动画保持独立。详见[菜单场景与资源入口](../Implementation/main-menu-scene.md)。
+
 ### Main menu city camera scene — 2026-10-25
 
 `/Game/Maps/Map_MainMenu` now uses native-parent Blueprints GM_MainMenu, BP_MainMenuController and BP_MainMenuCameraRig with a CineCameraComponent. MainMenuScene was removed from Plugins and .uproject. The 68 saved actors comprise the original 67 plus one rig; original transforms are unchanged. Camera preview now follows real button hover through a reversible 1.2 s orbit; the earlier L path is retired (see the revision below). After repairing persisted CDO defaults, a fresh editor without MainMenuScene or TSVFXEditor passed 11 checks across 270 samples using built-in cross-frame L key simulation (not a claimed human keyboard test). All 62 city/character/endpoint transforms stayed fixed. No custom runtime dependency remains. UI/Niagara integration is implemented, and Win64 Development cold packaged camera/page/Quit/New Game regression passed. Final editor has no dirty packages and original saves are unchanged. Native UMG plus built-in Niagara needs no new runtime plugin. Pixel-identical art acceptance and Shipping/low-end validation remain open. See [implementation and evidence](../Implementation/main-menu-scene.md).

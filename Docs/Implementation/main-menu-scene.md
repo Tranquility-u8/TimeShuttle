@@ -1,5 +1,11 @@
 # 主界面城市场景 UE 接入开发进度
 
+### 主菜单展示角色 Kairos · 2026-12-25
+
+`Map_MainMenu` 沿用带 `MainMenu.Character` 和 `R01` 标签的 `SkeletalMeshActor_0`，关卡标签改为 `R01_Kairos`。网格为 `/Game/Characters/Kairos/SKM_Kairos`，在组件的 **Use Animation Asset** 模式下循环播放 `/Game/Animations/Kairos/A_Kairos_MenuWalk`。动作原地走 8 步，时长 5 秒，播放速率 1。网格、动画的 FBX 与贴图源文件在 `SourceAssets/Characters/Kairos/`。
+
+在菜单悬停 New Game 检查正面的肩袖、眼镜与衣摆，悬停 Options 回到侧面检查步幅和落脚。测试范围限于菜单展示角色，关卡内玩家仍用原有资产。下方旧版验收记录中的 Manny 指替换前的展示角色。
+
 ### Main menu hover-camera revision — 2026-10-25
 
 Current Blueprint behavior supersedes the earlier L/dissolve flow: real mouse hover on New Game requests the front camera; OPTIONS/CREDITS/QUIT request side; empty space retains the last target. Keyboard/default focus does not request a camera, and the old L handler is a documented no-op. BeginNewGame keeps the empty-save-slot guard and locks menu input. If the rig is transitioning, phase 1 waits for OnViewSettled before CommitNewGame; if stable, commit immediately. There is no extra UI dissolve phase. TransitionSeconds remains editable on the level rig (1.2 s).
@@ -29,14 +35,14 @@ Canonical inspection record: `C:/Users/jason/Desktop/Capstone计划/开发文档
 
 | 对象 | 世界位置 cm | Pitch/Yaw/Roll |
 | --- | --- | --- |
-| Manny | (0,0,0) | (0,-90,0)，网格面向 +X |
+| R01_Kairos | (0,0,0) | (0,-90,0)，网格面向 +X |
 | Camera_Side | (0,1000,135) | (0,-90,0) |
 | Camera_Front | (450,0,135) | (0,180,0) |
 | MainMenu_Sun | (0,0,2000) | (-30,-145,0) |
 
 Rig 围绕 (0,0,135) 沿椭圆运动，角度 0 至 π/2，用 `t²(3−2t)` 插值。仅 Rig 移动，两台端点 CameraActor 固定。Filmback 为 36×20.25mm，偏移 −6.84/−1.863mm，焦距约25.706665mm，水平FOV70°，16:9；注视点投影约(0.69,0.408)。空闲关闭 Rig Tick。
 
-关卡现有 **68** 个保存实例：原67个（59城市网格、Manny、两台相机、5光照环境）加1个 Rig。未重导入或重排城市，未修改默认启动地图、既有玩法地图、原 Manny 网格/骨骼/动画。
+关卡现有 **68** 个保存实例，包括 59 个城市网格、Kairos、两台相机、5 个光照环境对象和 1 个 Rig。更换展示角色时保留了全部实例的变换、原 Manny 资源和启动地图配置。
 
 ## 验证与边界
 
