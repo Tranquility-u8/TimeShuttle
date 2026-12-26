@@ -191,6 +191,8 @@ S3 为四个固定的敌人骨骼模型，每人一个胸部弱点；S4 收为�
 
 `/Game/Maps/Map_MainMenu` 中带 `MainMenu.Character` 标签的 `R01_Kairos` 是独立的 SkeletalMeshActor。它使用 `SKM_Kairos`、专用骨架 `SK_Kairos` 和原地循环动画 `A_Kairos_MenuWalk`。玩家蓝图和第一人称动画保持独立。详见[菜单场景与资源入口](../Implementation/main-menu-scene.md)。
 
+第一章 `Map_LabV39` 的 GameMode Override 为 `GM_KairosChapter1`，继承 `GM_FP`，默认角色为 `BP_KairosPlayer`。`BP_FPCharacter` 的原网格隐藏并继续驱动相机和武器。`KairosBody` 使用 `SKM_KairosPlayer` 和 `ABP_KairosChapter1`，从父网格实时重定向动作。进入第一人称时隐藏可见网格的 `head`，镜头切出时恢复。菜单和玩家共用 [Blender 母版及重导流程](../../SourceAssets/Characters/Kairos/README.md)。其他地图的玩家入口保持不变。
+
 ### Main menu city camera scene — 2026-10-25
 
 `/Game/Maps/Map_MainMenu` now uses native-parent Blueprints GM_MainMenu, BP_MainMenuController and BP_MainMenuCameraRig with a CineCameraComponent. MainMenuScene was removed from Plugins and .uproject. The 68 saved actors comprise the original 67 plus one rig; original transforms are unchanged. Camera preview now follows real button hover through a reversible 1.2 s orbit; the earlier L path is retired (see the revision below). After repairing persisted CDO defaults, a fresh editor without MainMenuScene or TSVFXEditor passed 11 checks across 270 samples using built-in cross-frame L key simulation (not a claimed human keyboard test). All 62 city/character/endpoint transforms stayed fixed. No custom runtime dependency remains. UI/Niagara integration is implemented, and Win64 Development cold packaged camera/page/Quit/New Game regression passed. Final editor has no dirty packages and original saves are unchanged. Native UMG plus built-in Niagara needs no new runtime plugin. Pixel-identical art acceptance and Shipping/low-end validation remain open. See [implementation and evidence](../Implementation/main-menu-scene.md).

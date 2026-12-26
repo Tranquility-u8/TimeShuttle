@@ -17,6 +17,13 @@
 
 ## 最近交接
 
+### 2026-12-26 · Codex · Kairos 可编辑母版与第一章接入（main-charater-old）
+
+- **分支**　`main-character` 更名为 `main-charater-old`。本次角色接入作为 `ue5.9-upgrade` 的起点，工程仍使用 UE 5.6。
+- **第一章角色**　`Map_LabV39` 改用 `GM_KairosChapter1` 与 `BP_KairosPlayer`。重定向原角色动作，第一人称隐藏头部，切出时恢复。白大褂和滚边用 Chaos 布料，补齐腿、靴和脚底碰撞。
+- **后续改模**　菜单与玩家共用 [Kairos.blend 母版及重导流程](../../SourceAssets/Characters/Kairos/README.md)。调整双手、袖口和肘窝蒙皮，在 Kairos 专用 IK 和重定向器中适配原游戏的武器动作。已验证正式重导和布料刷新。
+- **验证**　主菜单新游戏进入第一章。出生点 PIE 验证低头、走蹲与镜头切换。自由测试中五种枪均可瞄准、开火、余弹和空仓换弹后再射击，时停射击在恢复后扣血。极端姿势下肘窝仍有局部折叠。
+
 ### 2026-12-25 · Codex · 主菜单角色 Kairos（main-character）
 
 - **T22 发型优化**（`051a6d44`）　理顺发旋和后脑发束，收短耳后与后颈碎发。保留原骨架、手指绑定和步态。
