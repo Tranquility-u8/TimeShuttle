@@ -1,5 +1,7 @@
 # Implementation status
 
+- Chapter 1 and training player on UE 5.9 (2026-12-27). Both `Map_LabV39` and `Map_TrainingRoom` use [Kairos R7](../Implementation/kairos-r7-chapter1.md) through `GM_KairosChapter1` and `BP_KairosPlayer`. The parent pawn supplies movement, weapons and the first-person camera. The visible meshes use 225,000 triangles at LOD0. The training level resets the live Chaos coat once after the spawn animation settles. Training retains Combat mode, checkpoint retries and the Chapter 1 return route. Other maps retain their previous defaults.
+
 - LIFT-001 (2026-12-12, 20261212-lift-wide). The wider cabins, two continuous five-bay walls, eight planter/bin pairs and inside front controls are saved. Four player-size characters fit in a PIE fixture. Travel still transfers the local player only. [Measurements and test limits](../Implementation/lab-lifts.md).
 
 - LIFT-001 (2026-12-12, 20261212-lifts). [Lab lifts](../Implementation/lab-lifts.md) are live on Map_LabV39. All 20 doors opened in a 110-second PIE run. Paired indicators, physical and simulated stops, moving blockers, both passenger directions and obstruction reopening were checked. Single-player only. Packaging and story progression remain untested.

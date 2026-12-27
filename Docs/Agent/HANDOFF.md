@@ -17,6 +17,20 @@
 
 ## 最近交接
 
+### 2026-12-27 · Codex · 训练场复用 Kairos R7（ue5.9-upgrade，已保存，待用户验收）
+
+- **目标与决定**　训练场使用第一章同一套 Kairos R7、实时衣摆和第一人称操作，保留 Combat 模式、教学和剧情往返。
+- **实际改动**　基于本地 `e8b97935` 上尚未提交的第一章 R7 工作。本轮只改游戏资产 `Map_TrainingRoom`，覆盖为 `GM_KairosChapter1`。关卡蓝图在 BeginPlay 后 0.7 秒对 `BP_KairosPlayer` 的 KairosBody 重置一次衣摆，防止出生卡腿。第一章和共享资产未动。编辑器已保存，无待保存包，未提交或推送。
+- **验证**　冷启动重编译 6 个蓝图，0 错误、0 警告。PIE 从训练场出生点进入 S3，S4 手枪两次命中通过静止靶，另测剧情进出和 S7B 注入伤害后的死亡重试。Windows 包直进训练场，蹲走、起身和时停有效。[测试范围及衣摆局部交叠](../Implementation/kairos-r7-chapter1.md#训练场验证和适用范围)。
+- **下一步**　开发和分段验证完成。外层工作区 `output/KairosR7_Training/Play_Training.bat` 可直接试玩，`Kairos_Training.mp4` 可检查全身动作和第一人称切换。
+
+### 2026-12-27 · Codex · 第一章 Kairos R7 游戏版（ue5.9-upgrade，已保存，待用户验收）
+
+- **目标与决定**　第一章用 225,000 三角面的 R7 替换主角外观，保留原高模和第一人称操作。UE 5.9 升级还原点为本地提交 `e8b97935`，角色和关卡改动已保存，未提交，未推送。
+- **实际改动**　`Map_LabV39` 改用 `GM_KairosChapter1`。`BP_KairosPlayer` 继承原玩家，隐藏 Manny 驱动，显示 Kairos、MetaHuman 面部和实时 Chaos 白大褂。修复下摆黑边，`ABP_KairosChapter1` 按镜头处理蹲姿袖口与手臂避让。外层工作区 `output/KairosR7_Game59` 保留 Blender 源文件和高低模对照。
+- **验证**　重开后三个蓝图编译通过。第一章出生点 PIE 覆盖五种武器、移动、跳跃、下蹲、蹲走与时停恢复。第一人称和外部跟拍各 825 帧，位置、弹药及动作状态与原玩家一致。3,422 个持久对象和导航核验一致。Windows 验收包从主菜单进入第一章。外部近看狙击枪枪托仍与肩部重叠，极端俯视等动作有画面外穿插。见[接入与切回说明](../Implementation/kairos-r7-chapter1.md)。
+- **下一步**　打开外层工作区 `output/KairosR7_Level1/Review.html` 对照角色，运行同目录 `Play_Kairos.bat` 从 New Game 验收。
+
 ### 2026-12-26 · Codex · UE 5.9 升级（ue5.9-upgrade，已验证）
 
 - **目标与决定**　从 `708a5501` 升级独立工作树，保留菜单 Kairos、第一章 `GM_FP` 和 `BP_FPCharacter`。升级仅针对 5.9 工程。

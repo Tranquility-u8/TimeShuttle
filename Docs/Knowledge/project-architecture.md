@@ -1,5 +1,7 @@
 # 当前项目架构
 
+- 第一章与训练场玩家（UE 5.9）　`Map_LabV39` 和 `Map_TrainingRoom` 都覆盖为 `GM_KairosChapter1`，玩家为 `BP_KairosPlayer`。沿用父类的输入、碰撞、镜头和武器。隐藏的 Manny 提供姿势，Kairos 显示身体、面部与实时衣摆。训练场沿用 Combat 模式，在关卡开始 0.7 秒后重置一次衣摆。第一人称和外部视角使用不同的手臂约束。见[角色层级、重定向和切回方法](../Implementation/kairos-r7-chapter1.md)。
+
 - LIFT-001（20261212-lift-wide）在 Map_LabV39 使用 SM_LiftCabWide 和两面 SM_LiftGallery 连墙，20 个 BP_LiftDoor 保留原配对。内屏和换层键位于轿内前门右侧。固定墙端楼层号随建模生成。[配置与测量](../Implementation/lab-lifts.md)。
 
 - 大厅电梯（2026-12-12，LIFT-001，20261212-lifts）由 `/Game/Blueprints/Lifts/BP_LiftDoor` 运行。Map_LabV39 的 10 台主门各用 LinkedDoor 认领同列上层门，独立随机流，主门维护实时楼层，PhysicalFloor 属于各门。原生交互区和 F 键支持呼梯、选择另一实体层。见[配置与局限](../Implementation/lab-lifts.md)。
