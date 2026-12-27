@@ -51,7 +51,7 @@ UBASettings_EditorFeatures::UBASettings_EditorFeatures(const FObjectInitializer&
 	//~~~ NodeGroup
 	bDrawNodeGroupOutline = true;
 	bOnlyDrawGroupOutlineWhenSelected = false;
-	NodeGroupOutlineColor = FLinearColor(0.5, 0.5, 0, 0.4);
+	NodeGroupOutlineColor = FLinearColor(0.5f, 0.5f, 0, 0.4f);
 	NodeGroupOutlineWidth = 4.0f;
 	NodeGroupOutlineMargin = FMargin(12.0f);
 
@@ -65,7 +65,7 @@ UBASettings_EditorFeatures::UBASettings_EditorFeatures(const FObjectInitializer&
 	//~~~ Graph
 	ShiftCameraDistance = 400;
 	bAutoAddParentNode = true;
-	SelectedPinHighlightColor = FLinearColor(0.6f, 0.6f, 0.6f, 0.33);
+	SelectedPinHighlightColor = FLinearColor(0.6f, 0.6f, 0.6f, 0.33f);
 	PinSelectionMethod_Execution = EBAPinSelectionMethod::Execution;
 	PinSelectionMethod_Parameter = EBAPinSelectionMethod::Execution;
 

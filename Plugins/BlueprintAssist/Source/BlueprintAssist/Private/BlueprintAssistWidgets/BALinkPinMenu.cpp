@@ -201,7 +201,7 @@ void SBALinkPinMenu::MarkActiveSuggestion(TSharedPtr<FPinLinkerStruct> Item)
 			GraphOverlay->RemoveHighlightedPin(LastSelectedItem->Pin);
 		}
 
-		GraphOverlay->AddHighlightedPin(Item->Pin, FLinearColor(0.75, 0.5, 0, 0.66));
+		GraphOverlay->AddHighlightedPin(Item->Pin, FLinearColor(0.75f, 0.5f, 0, 0.66f));
 	}
 
 	GraphHandler->LerpNodeIntoView(Item->Pin->GetOwningNode(), true);

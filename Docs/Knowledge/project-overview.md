@@ -4,7 +4,7 @@
 
 - Game: **Time Shuttler**
 - Team: **Undingable**
-- Engine: **Unreal Engine 5.6**
+- This branch uses **Unreal Engine 5.9**.
 - Genre/focus: single-player first-person shooter with time manipulation, environmental interactions, and light clue collection.
 - Visual direction: minimalist near-future realism; time-stop state trends gray-blue.
 - Production target: a polished vertical slice that demonstrates the full game's potential.
@@ -29,12 +29,10 @@ The player operates from a laboratory safe hub and performs missions for Omen us
 
 ## Current technical baseline
 
-- `TimeShuttle.uproject` declares UE 5.6.
-- The project is Blueprint-first; runtime implementation remains Blueprint-based as observed on 2026-09-26.
-- Enabled project plugins observed: Modeling Tools Editor Mode and Gameplay State Tree.
-- Startup/default map: `/Game/Maps/Map_Test`.
-- Map_Test GameMode Override: `/Game/Blueprints/GameModes/GM_FP`; actual player: `/Game/Blueprints/Player/BP_FPCharacter`.
-- Configured global fallback game mode remains `/Game/FirstPerson/Blueprints/BP_FirstPersonGameMode`; it is not Map_Test's override.
+- `TimeShuttle.uproject` targets UE 5.9. Follow the [build and verification guide](../Implementation/ue59-upgrade.md) for a fresh checkout. Keep UE 5.6 work in its separate working tree.
+- Gameplay is Blueprint-first. `ApexDestruction` and `XRBase` support legacy examples in the editor. The three packaged maps do not use those examples.
+- The editor and game open `/Game/Maps/Map_MainMenu`. New Game enters `Map_LabV39`. The third packaged map is `Map_TrainingRoom`.
+- Both gameplay maps use `/Game/Blueprints/GameModes/GM_FP` with `/Game/Blueprints/Player/BP_FPCharacter`. The global fallback is `/Game/FirstPerson/Blueprints/BP_FirstPersonGameMode`.
 - Rendering targets desktop maximum quality with Lumen, Virtual Shadow Maps, DX12/SM6, and ray tracing enabled.
 - Content is organized by purpose: `Blueprints`, `Animations`, `Maps`, `Data`, `Input`, `Weapons`, `Characters`, `Environment`, `Materials`, `Audio`, `VFX`, `UI`. `TimeReverseSystem`, `FirstPerson` and `LevelPrototyping` still contain retained framework/template resources.
 - See [project-architecture.md](project-architecture.md) for verified gameplay entry points and [asset-naming.md](asset-naming.md) before creating assets. This technical refresh does not change the dated Drive-derived design/production sections below.

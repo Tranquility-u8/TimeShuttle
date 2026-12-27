@@ -61,7 +61,7 @@ void FBlueprintAssistModule::StartupModule()
 		return;
 	}
 
-	FCoreDelegates::OnPostEngineInit.AddRaw(this, &FBlueprintAssistModule::OnPostEngineInit);
+	FCoreDelegates::GetOnPostEngineInit().AddRaw(this, &FBlueprintAssistModule::OnPostEngineInit);
 
 	IMainFrameModule::Get().OnMainFrameCreationFinished().AddRaw(this, &FBlueprintAssistModule::OnMainFrameCreationFinished);
 #endif
@@ -197,7 +197,7 @@ void FBlueprintAssistModule::ShutdownModule()
 
 	FGlobalTabmanager::Get()->UnregisterNomadTabSpawner(SBAWelcomeScreen::GetTabId());
 
-	FCoreDelegates::OnPostEngineInit.RemoveAll(this);
+	FCoreDelegates::GetOnPostEngineInit().RemoveAll(this);
 	IMainFrameModule::Get().OnMainFrameCreationFinished().RemoveAll(this);
 
 	FBAStyle::Shutdown();

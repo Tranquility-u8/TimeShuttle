@@ -425,7 +425,7 @@ void FBACache::OnObjectSaved(UObject* Object)
 	// }
 
 	// Instead we can use this legacy flag to check if the cooker is loading a package
-	if (GIsCookerLoadingPackage)
+	if (UE::GetIsCookerLoadingPackage())
 	{
 		return;
 	}

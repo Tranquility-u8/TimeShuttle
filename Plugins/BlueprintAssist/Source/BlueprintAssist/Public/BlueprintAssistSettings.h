@@ -123,7 +123,7 @@ struct FBAFormatterSettings
 
 	FString ToString() const
 	{
-		return FString::Printf(TEXT("FormatterType %d | ExecPinName %s"), FormatterType, *ExecPinName.ToString());
+		return FString::Printf(TEXT("FormatterType %d | ExecPinName %s"), static_cast<int32>(FormatterType), *ExecPinName.ToString());
 	}
 
 	EBAAutoFormatting GetAutoFormatting() const;

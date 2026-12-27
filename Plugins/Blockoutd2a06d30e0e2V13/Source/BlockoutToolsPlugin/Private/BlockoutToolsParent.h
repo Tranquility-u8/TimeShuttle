@@ -60,7 +60,7 @@ public:
 	TEnumAsByte<EBlockoutMaterialType> BlockoutMaterialType = BlockoutMaterialType_Grid;
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Blockout Tools|Blockout Material", DisplayName = "Color", meta = (EditCondition = "BlockoutMaterialType == EBlockoutMaterialType::BlockoutMaterialType_Grid"))
-	FLinearColor BlockoutMaterialColor = FLinearColor(1.0, 0.3, 0.05, 1.0);
+	FLinearColor BlockoutMaterialColor = FLinearColor(1.0f, 0.3f, 0.05f, 1.0f);
 
 	UPROPERTY(BlueprintReadWrite, EditAnywhere, Category = "Blockout Tools|Blockout Material", DisplayName = "Use Grid", meta = (EditCondition = "BlockoutMaterialType == EBlockoutMaterialType::BlockoutMaterialType_Grid"))
 	bool bBlockoutMaterialUseGrid = true;

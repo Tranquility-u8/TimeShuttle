@@ -1,6 +1,6 @@
 # Time Shuttler agent guidance
 
-This repository is an Unreal Engine 5.6 Blueprint-first FPS project. Read `Docs/Knowledge/README.md` before planning project work. Treat repository state as authoritative for implementation, and the Google Drive sources listed in `Docs/Knowledge/source-manifest.yaml` as authoritative for current design intent.
+This branch uses Unreal Engine 5.9 for a Blueprint-first FPS. Read `Docs/Knowledge/README.md` before planning project work. Treat repository state as authoritative for implementation, and the Google Drive sources listed in `Docs/Knowledge/source-manifest.yaml` as authoritative for current design intent.
 
 ## Codex 与 Gemini 交接
 

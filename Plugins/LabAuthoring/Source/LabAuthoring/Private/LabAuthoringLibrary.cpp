@@ -124,20 +124,21 @@ static bool Properties(UObject* Target,const Obj& Props,TArray<Val>& Errors)
     bool Good=true;
     for (const auto& KV:Props->Values)
     {
-        TArray<FString> Parts; KV.Key.ParseIntoArray(Parts,TEXT(".")); void* Container=Target; UStruct* Owner=Target->GetClass(); FProperty* P=nullptr;
+        const FString PropertyPath(*KV.Key);
+        TArray<FString> Parts; PropertyPath.ParseIntoArray(Parts,TEXT(".")); void* Container=Target; UStruct* Owner=Target->GetClass(); FProperty* P=nullptr;
         for (int32 I=0;I<Parts.Num();++I)
         {
             P=FindFProperty<FProperty>(Owner,*Parts[I]); if (!P) break;
             if (I+1<Parts.Num()) { FStructProperty* S=CastField<FStructProperty>(P); if (!S) { P=nullptr; break; } Container=S->ContainerPtrToValuePtr<void>(Container); Owner=S->Struct; }
         }
-        if (!P) { Errors.Add(MakeShared<FJsonValueString>(TEXT("Property not found: ")+GetNameSafe(Target)+TEXT(".")+KV.Key)); Good=false; continue; }
+        if (!P) { Errors.Add(MakeShared<FJsonValueString>(TEXT("Property not found: ")+GetNameSafe(Target)+TEXT(".")+PropertyPath)); Good=false; continue; }
         void* Address=P->ContainerPtrToValuePtr<void>(Container);
         if (KV.Value->Type==EJson::Object && KV.Value->AsObject()->HasField(TEXT("object")))
         {
             FObjectPropertyBase* OP=CastField<FObjectPropertyBase>(P); const FString Path=Str(KV.Value->AsObject(),TEXT("object")); UObject* O=Path.IsEmpty()?nullptr:LoadObject<UObject>(nullptr,*Path);
-            if (!OP || (!O && !Path.IsEmpty())) { Errors.Add(MakeShared<FJsonValueString>(TEXT("Invalid object property: ")+KV.Key)); Good=false; continue; } OP->SetObjectPropertyValue(Address,O);
+            if (!OP || (!O && !Path.IsEmpty())) { Errors.Add(MakeShared<FJsonValueString>(TEXT("Invalid object property: ")+PropertyPath)); Good=false; continue; } OP->SetObjectPropertyValue(Address,O);
         }
-        else if (!P->ImportText_Direct(*ValueText(KV.Value),Address,Target,PPF_None)) { Errors.Add(MakeShared<FJsonValueString>(TEXT("ImportText failed: ")+KV.Key+TEXT(" = ")+ValueText(KV.Value))); Good=false; }
+        else if (!P->ImportText_Direct(*ValueText(KV.Value),Address,Target,PPF_None)) { Errors.Add(MakeShared<FJsonValueString>(TEXT("ImportText failed: ")+PropertyPath+TEXT(" = ")+ValueText(KV.Value))); Good=false; }
     }
     Target->PostEditChange(); return Good;
 }
@@ -492,7 +493,8 @@ FString ULabAuthoringLibrary::ApplySpec(const FString& JsonSpec)
             Obj J=NV->AsObject(); UEdGraphNode* N=Nodes.FindRef(Str(J,TEXT("id"))); Obj D=Child(J,TEXT("defaults")); if (!N || !D.IsValid()) continue;
             for (const auto& KV:D->Values)
             {
-                UEdGraphPin* P=Pin(N,KV.Key,EGPD_Input); if (!P) { Errors.Add(MakeShared<FJsonValueString>(TEXT("Default pin not found: ")+Str(J,TEXT("id"))+TEXT(".")+KV.Key)); continue; }
+                const FString PinName(*KV.Key);
+                UEdGraphPin* P=Pin(N,PinName,EGPD_Input); if (!P) { Errors.Add(MakeShared<FJsonValueString>(TEXT("Default pin not found: ")+Str(J,TEXT("id"))+TEXT(".")+PinName)); continue; }
                 if (KV.Value->Type==EJson::Object && KV.Value->AsObject()->HasField(TEXT("object"))) { const FString Path=Str(KV.Value->AsObject(),TEXT("object")); UObject* O=LoadObject<UObject>(nullptr,*Path); if (!O) Errors.Add(MakeShared<FJsonValueString>(TEXT("Default object not found: ")+Path)); else Schema->TrySetDefaultObject(*P,O); }
                 else Schema->TrySetDefaultValue(*P,ValueText(KV.Value));
             }

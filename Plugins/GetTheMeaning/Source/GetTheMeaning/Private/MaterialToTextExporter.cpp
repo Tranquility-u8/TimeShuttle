@@ -162,7 +162,13 @@ namespace
 
 	static int32 CountExpressionInputs(UMaterialExpression* Expr)
 	{
-		return Expr ? Expr->GetInputsView().Num() : 0;
+		if (!Expr) return 0;
+		int32 Count = 0;
+		for (FExpressionInputIterator It{ Expr }; It; ++It)
+		{
+			++Count;
+		}
+		return Count;
 	}
 
 	struct FCollectedRefs
