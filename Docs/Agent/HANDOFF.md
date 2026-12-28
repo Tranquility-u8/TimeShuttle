@@ -17,6 +17,27 @@
 
 ## 最近交接
 
+### 2026-12-28 · Codex · Kairos R7 手部投影和内袖收边（ue5.9-upgrade，用户已验收）
+
+- **目标与决定**　用户已验收手背暗斑修复和内袖收边，指定推送到 `origin/ue5.9-upgrade`。两项改动放在同一提交中。
+- **实际改动**　以 `d2bbc1a5` 为基准，本提交包含 `BP_KairosPlayer`、`SK_Kairos_Game_Chaos`、新增的 `M_KairosWristKnit` 和四份相关开发记录。两张关卡沿用同一玩家子类，无需另存地图。
+- **验证**　提交前本地与远端基准一致，三个资产的 SHA-256 均与外层工作区 `output/KairosR7_Cuff/Validation.json` 中的验收版本一致。PIE 和 Windows 实测范围见下两条，本轮未改动资产内容。
+- **下一步**　两项开发工作已完成。若需单独还原投影，见[手部投影](../Implementation/kairos-r7-chapter1.md#手部投影)。
+
+### 2026-12-28 · Codex · Kairos R7 内袖收边（ue5.9-upgrade，已完成）
+
+- **目标与决定**　让贴身内袖在持枪近景里呈现布料厚度。使用圆折边、细罗纹和低对比缝线，保留原设计和 LOD0 总面数。
+- **实际改动**　基于 `d2bbc1a5`，延续下条投影修正，均未提交。更换 `SK_Kairos_Game_Chaos` 的腕部局部面片并增加 `M_KairosWristKnit`。本阶段未改玩家蓝图、骨架、动画、武器或关卡，无待保存包。见[内袖收边](../Implementation/kairos-r7-chapter1.md#内袖收边)。
+- **验证**　重启后从第一章 PlayerStart 临时装备手枪，转到训练场 S4 临时轮换手枪、重型手枪、步枪、霰弹枪和狙击枪，检查瞄准、换弹与视角切换。步枪瞄准的左腕已无三角形露肤。163 对接缝位置、权重一致，仍为 225,000 面，多一个渲染段。Windows 烘焙 0 错误、0 警告。复测原目录的 New Game 和训练场 S1、S4，使用独立测试存档。未重跑完整剧情，未做帧率基准测试。
+- **下一步**　任务结束。外层目录 `output/KairosR7_Cuff/Compare.html` 提供两步对照，`output/KairosR7_Cuff/Source/Kairos_R7_Wrist.blend` 可编辑。原试玩目录 `output/KairosR7_Level1`、`output/KairosR7_Training` 已更新。
+
+### 2026-12-28 · Codex · Kairos R7 手部重复投影（ue5.9-upgrade，已完成）
+
+- **目标与决定**　第一章和训练场停用旧 Manny 的重复投影，保留 Kairos 自身投影、手枪投影与原姿势驱动。
+- **实际改动**　基于 `d2bbc1a5`，未提交。只在 [`BP_KairosPlayer`](../Implementation/kairos-r7-chapter1.md#手部投影) 子类关闭继承的 `BodyShadow` 的 Cast Shadow 与 Cast Hidden Shadow。父类、图表、两张地图、材质和灯光未改。无待保存包。
+- **验证**　蓝图编译与 Windows 烘焙均为 0 错误、0 警告。重启后从第一章出生点进入 PIE，临时装备手枪瞄准，再转入训练场 S4，检查外部视角、切回瞄准、射击和换弹。Windows 从主菜单 New Game 和训练场 S1 分别启动，S4 用剧情跳转到达。两关均读到旧投影关闭、身体及面部投影开启。训练场同机位对照确认手背暗斑消失。保留原有运行时动画插槽警告。未重跑完整剧情。
+- **下一步**　任务结束。已更新外层 `output/KairosR7_Level1` 和 `output/KairosR7_Training` 的 Windows 包，启动脚本与存档未改。对照在 `output/KairosR7_ShadowFix/Compare.html`。
+
 ### 2026-12-27 · Codex · 训练场复用 Kairos R7（ue5.9-upgrade，已保存，待用户验收）
 
 - **目标与决定**　训练场使用第一章同一套 Kairos R7、实时衣摆和第一人称操作，保留 Combat 模式、教学和剧情往返。
